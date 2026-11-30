@@ -228,7 +228,7 @@
 "풀밭을 밟아도 마물이 나오지 않는다":"No monsters appear when walking on encounter tiles",
 "적 체력 1":"Enemy HP 1",
 "모든 적이 한 번에 쓰러진다":"Every enemy falls in one hit",
-"조우 칸 표시":"Show Encounter Tiles",
+"적 나오는 칸 표시":"Show Encounter Tiles",
 "마물이 나오는 칸에 빨간 점을 찍는다":"Marks tiles where monsters appear with a red dot",
 "전직 시험":"Job Test",
 "메뉴에 「전직 시험」 단추가 생긴다":"Adds a \"Job Test\" button to the menu",
