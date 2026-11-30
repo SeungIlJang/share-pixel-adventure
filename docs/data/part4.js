@@ -179,7 +179,7 @@ drops:{
 
 areas:{
   /* ---- 제1장 ---- */
-  wsalena:{ name:'살레나 항 (겨울)', theme:'town', tiles:'harbor', bgm:'town', hud:'시즌2 1장', pal:PAL.port,
+  wsalena:{ name:'살레나 항 (겨울)', theme:'town', tiles:'harbor', bgm:'s2town', cold:1, hud:'시즌2 1장', pal:PAL.port,
     src:TOWN.slice(), enc:null, respawn:{x:3,y:5},
     npcs:[
       {x:6,y:3,color:'#8ab8c8',name:'항만 관리',look:'harborOfficer',lines:()=> storyFlags.sanaJoined ? [
@@ -198,7 +198,7 @@ areas:{
     warps:[ {x:14,y:5,to:'frozenpier',tx:30,ty:5,label:'부두'},
             {x:8,y:9,to:'oathcourt2',tx:8,ty:8,label:'물길',need:'sanaJoined',block:'남쪽 물길은 저편으로 이어진다. 먼저 부두 끝 등대섬에서 푸른 빛이 닿은 자리를 확인하자.'} ] },
 
-  frozenpier:{ name:'얼어붙은 부두', theme:'temple', tiles:'dock', bgm:'field', hud:'시즌2 1장', pal:PAL.pier, trapMsg:ICE_TRAP,
+  frozenpier:{ name:'얼어붙은 부두', theme:'temple', tiles:'dock', bgm:'s2field', cold:1, ice:{thin:[[16,2,20,3]],slide:[[17,8,20,9]]}, hud:'시즌2 1장', pal:PAL.pier, trapMsg:ICE_TRAP,
     src:[ "111111111111111111111111111111111","112222221100022111222221110000001","100002220007022200000222000000001",
           "100002220000022200000222000000001","100002221222222210000222100000001","100002251122222111000221110000001",
           "111111111110011111111111111111111","112222211100022112222222122222211","100002220000022200000222000002221",
@@ -211,10 +211,10 @@ areas:{
     npcs:[], warps:[ {x:31,y:5,to:'wsalena',tx:13,ty:5,label:'항구'},
             {x:23,y:17,to:'stilllight',tx:6,ty:11,label:'등대섬',event:'ev_s2_crab',eventFlag:'s2c1done'},
             {x:17,y:17,to:'capehome',tx:2,ty:5,label:'곶',need:'lordTold',block:'북쪽 곶으로 가는 얼음길이다. 그 전에 군주에게 알려야 한다 — 살레나 항 남쪽 ▣ 물길로.'} ],
-    eventTile:'ev_s2_crab', eventDone:'s2c1done', onEnter:'ev_s2_pier_enter' },
+    eventTile:'ev_s2_crab', eventMob:'bigIceCrab', eventDone:'s2c1done', onEnter:'ev_s2_pier_enter' },
 
   /* ---- 제2~3장 ---- */
-  stilllight:{ name:'멈춘 등대섬', theme:'temple', tiles:'tower', bgm:'dungeon', hud:'시즌2 2장', pal:PAL.light,
+  stilllight:{ name:'멈춘 등대섬', theme:'temple', tiles:'tower', bgm:'s2dungeon', cold:1, hud:'시즌2 2장', pal:PAL.light,
     src:[ "111111111111111111111111111111111","122000051000022211222221112222221","122000000000022200000222000072221",
           "122000000000022200000222000002221","122222221222222210000222100002221","152222281122222111000222100002221",
           "111111111110011111111111111001111","110000011100022111000000122000001","100000001000022210000000122070001",
@@ -225,7 +225,7 @@ areas:{
     loot:{'31,13':{gold:800,item:'megaEther'},'7,1':{gold:700,item:'revive'}},
     enc:{ pool:['frostBat','lightShade','iceCrab'], rate:0.22, pow:1.0, hpw:1.12 }, respawn:{x:28,y:10},
     npcs:[], warps:[ {x:7,y:11,to:'frozenpier',tx:22,ty:17,label:'부두'} ],
-    eventTile:'ev_s2_sana', eventDone:'sanaJoined', onEnter:'ev_s2_light_enter' },
+    eventTile:'ev_s2_sana', eventMob:'sanaFoe', eventDone:'sanaJoined', onEnter:'ev_s2_light_enter' },
 
   /* ---- 제4장 ---- */
   oathcourt2:{ name:'약속의 뜰', theme:'town', tiles:'town', bgm:'town', hud:'시즌2 4장', pal:PAL.court,
@@ -245,7 +245,7 @@ areas:{
     onEnter:'ev_s2_court_enter' },
 
   /* ---- 제5장 ---- */
-  capehome:{ name:'곶 마을 「끝물」', theme:'town', tiles:'abbey', bgm:'town', hud:'시즌2 5장', pal:PAL.cape,
+  capehome:{ name:'곶 마을 「끝물」', theme:'town', tiles:'abbey', bgm:'s2town', cold:1, hud:'시즌2 5장', pal:PAL.cape,
     src:TOWN.slice(), enc:null, respawn:{x:3,y:5},
     npcs:[
       {x:6,y:3,color:'#a8845c',name:'곶지기',look:'elder',lines:()=> storyFlags.s2c5done ? [
@@ -261,7 +261,7 @@ areas:{
             {x:14,y:5,to:'icesea1',tx:6,ty:5,label:'얼음 바다'} ],
     onEnter:'ev_s2_cape_enter' },
 
-  icesea1:{ name:'얼음 바다 · 첫째 날', theme:'ash', tiles:'snow', bgm:'field', hud:'시즌2 5장', pal:PAL.sea, trapMsg:ICE_TRAP,
+  icesea1:{ name:'얼음 바다 · 첫째 날', theme:'ash', tiles:'snow', bgm:'s2field', cold:1, ice:{slide:[[12,2,19,3],[4,8,7,9]],thin:[[27,1,31,3],[25,14,28,16]]}, hud:'시즌2 5장', pal:PAL.sea, trapMsg:ICE_TRAP,
     src:[ "11111111111111111111111111111111111111111","11000000112222251100022112200000100000011","10000000122000000000022202200000100000001",
           "10000000122000000000022202200000100000001","10000000122000001222222212222222100000001","10000000152000001222222111222222100000001",
           "11100111111111111111111111100111111001111","12222221122000001100022211222222112000001","12200000022000001000722202270000122000001",
@@ -275,7 +275,7 @@ areas:{
             {x:39,y:5,to:'stillfleet',tx:30,ty:5,label:'선단'} ],
     onEnter:'ev_s2_sea1_enter' },
 
-  stillfleet:{ name:'멈춘 선단', theme:'temple', tiles:'dock', bgm:'dungeon', hud:'시즌2 5장', pal:PAL.fleet,
+  stillfleet:{ name:'멈춘 선단', theme:'temple', tiles:'dock', bgm:'s2dungeon', cold:1, ice:{slide:[[4,2,11,3],[19,2,23,3]],thin:[[14,8,19,9]]}, hud:'시즌2 5장', pal:PAL.fleet,
     src:[ "111111111111111111111111111111111","122222221100022111200000100000011","122000000000022212200000000000001",
           "122000000000022212200000000000001","122000001222222212222222100000001","112000011222222111222221100000001",
           "111001111110011111100111111111111","110002211122222111222222100002221","100072221220000000000222000002221",
@@ -287,10 +287,10 @@ areas:{
     enc:{ pool:['frostHusk','sailGhost','collectorHound'], rate:0.22, pow:1.0, hpw:1.12 }, respawn:{x:4,y:10},
     npcs:[], warps:[ {x:31,y:5,to:'icesea1',tx:38,ty:5,label:'얼음 바다'},
             {x:7,y:17,to:'harpooncamp',tx:2,ty:5,label:'야영지',event:'ev_s2_hound',eventFlag:'s2c5done'} ],
-    eventTile:'ev_s2_hound', eventDone:'s2c5done', onEnter:'ev_s2_fleet_enter' },
+    eventTile:'ev_s2_hound', eventMob:'houndChief', eventDone:'s2c5done', onEnter:'ev_s2_fleet_enter' },
 
   /* ---- 제6장 ---- */
-  harpooncamp:{ name:'얼음 야영지 「작살터」', theme:'town', tiles:'abbey', bgm:'town', hud:'시즌2 6장', pal:PAL.camp,
+  harpooncamp:{ name:'얼음 야영지 「작살터」', theme:'town', tiles:'abbey', bgm:'s2town', cold:1, hud:'시즌2 6장', pal:PAL.camp,
     src:TOWN.slice(), enc:null, respawn:{x:3,y:5},
     npcs:[
       {x:6,y:3,color:'#a8845c',name:'늙은 작살잡이',look:'iceFisher',lines:()=> storyFlags.s2c6done ? [
@@ -310,7 +310,7 @@ areas:{
             {x:14,y:5,to:'icesea2',tx:6,ty:5,label:'눈보라'} ],
     onEnter:'ev_s2_camp_enter' },
 
-  icesea2:{ name:'얼음 바다 · 깊은 곳', theme:'ash', tiles:'snow', bgm:'field', hud:'시즌2 6장', pal:PAL.storm, trapMsg:ICE_TRAP, noMap:'눈보라 — 지도가 보이지 않는다',
+  icesea2:{ name:'얼음 바다 · 깊은 곳', theme:'ash', tiles:'snow', bgm:'s2field', cold:1, ice:{thin:[[18,14,22,16]],slide:[[27,8,31,9]]}, hud:'시즌2 6장', pal:PAL.storm, trapMsg:ICE_TRAP, noMap:'눈보라 — 지도가 보이지 않는다',
     src:[ "11111111111111111111111111111111111111111","11000000100002221100022212200000122222211","10000000100002220000022202200000022000001",
           "10000000100002220007022202200000022070001","10000000122222221222222212222222122000001","10000000122222211222222212222222122000011",
           "11100111111001111111111111111111111001111","11222221112000001000022112222222122222221","12200000022700001000022202200000022000001",
@@ -325,7 +325,7 @@ areas:{
             {x:23,y:17,to:'windwall',tx:6,ty:5,label:'바람벽'} ],
     onEnter:'ev_s2_sea2_enter' },
 
-  whalegrave:{ name:'고래 무덤', theme:'temple', tiles:'crypt', bgm:'dungeon', hud:'시즌2 6장', pal:PAL.whale,
+  whalegrave:{ name:'고래 무덤', theme:'temple', tiles:'crypt', bgm:'s2dungeon', cold:1, hud:'시즌2 6장', pal:PAL.whale,
     src:[ "111111111111111111111111111111111","122222221100000012200000112222251","100002220000000012200000022000001",
           "100002220000000012200000022000001","100002221000000012222222122000001","100002211000000012222221152000051",
           "111001111111111111100111111111111","100002211000022112222222112000011","100002220000022202200000022000001",
@@ -338,7 +338,7 @@ areas:{
     npcs:[], warps:[ {x:15,y:5,to:'icesea2',tx:6,ty:17,label:'눈보라'} ],
     onEnter:'ev_s2_whale_enter' },
 
-  windwall:{ name:'바람벽', theme:'ash', tiles:'snow', bgm:'dungeon', hud:'시즌2 6장', pal:PAL.storm, noMap:'눈보라 — 지도가 보이지 않는다',
+  windwall:{ name:'바람벽', theme:'ash', tiles:'snow', bgm:'s2dungeon', cold:1, hud:'시즌2 6장', pal:PAL.storm, noMap:'눈보라 — 지도가 보이지 않는다',
     src:[ "111111111111111111111111111111111","110000011220000012222222122222221","100000001220000002200000022000001",
           "100000001220000002207000022000001","100000001222222212200000122000001","110000001222222211200000152000081",
           "111001111111911111100111111111111","122222211100000110000221112000011","100002221000000010070222022000001",
@@ -350,10 +350,10 @@ areas:{
     enc:{ pool:['blizzardWisp','windSwift','frostGiant'], rate:0.22, pow:1.0, hpw:1.12 }, respawn:{x:6,y:5},
     npcs:[], warps:[ {x:7,y:5,to:'icesea2',tx:22,ty:17,label:'얼음 바다'},
             {x:15,y:11,to:'seagate',tx:14,ty:11,label:'관문',event:'ev_s2_wind',eventFlag:'s2c6done'} ],
-    eventTile:'ev_s2_wind', eventDone:'s2c6done', onEnter:'ev_s2_wind_enter' },
+    eventTile:'ev_s2_wind', eventMob:'windGate', eventDone:'s2c6done', onEnter:'ev_s2_wind_enter' },
 
   /* ---- 제7장 ---- */
-  seagate:{ name:'바다 끝 관문', theme:'temple', tiles:'keep', bgm:'dungeon', hud:'시즌2 7장', pal:PAL.gate,
+  seagate:{ name:'바다 끝 관문', theme:'temple', tiles:'keep', bgm:'s2dungeon', cold:1, hud:'시즌2 7장', pal:PAL.gate,
     src:[ "111111111111111111111111111111111","100002221100022211222222110002221","100002220000022212200000000002221",
           "100002220000022212200000000002221","122222221222222212200000122222221","122222221222222112200000152222251",
           "111001111110011111100111111111111","122222211100000012200001112000011","122700001000000012200000022000001",
@@ -367,9 +367,9 @@ areas:{
     enc:{ pool:['collectorHound','collectorHand','reapLantern'], rate:0.22, pow:0.9, hpw:1.12 }, respawn:{x:28,y:16},
     npcs:[], warps:[ {x:15,y:11,to:'windwall',tx:14,ty:11,label:'바람벽'},
             {x:31,y:23,to:'stillshore',tx:2,ty:5,label:'기슭',event:'ev_s2_scale',eventFlag:'s2c7done'} ],
-    eventTile:'ev_s2_scale', eventDone:'s2c7done', onEnter:'ev_s2_gate_enter' },
+    eventTile:'ev_s2_scale', eventMob:'scaleCollector', eventDone:'s2c7done', onEnter:'ev_s2_gate_enter' },
 
-  stillshore:{ name:'멈춘 땅의 기슭', theme:'ash', tiles:'snow', bgm:'field', hud:'시즌2 7장', pal:PAL.shore,
+  stillshore:{ name:'멈춘 땅의 기슭', theme:'ash', tiles:'snow', bgm:'s2field', cold:1, hud:'시즌2 7장', pal:PAL.shore,
     src:[ "1111111111111111","1000000000000001","1000000000000001","1000000000000001","1000000000000001","1000000000000001",
           "1000000000000001","1000000000000001","1000000000000001","1000000000000001","1111111111111111" ],
     enc:null, respawn:{x:2,y:5},
@@ -381,6 +381,11 @@ areas:{
     onEnter:'ev_s2_end' },
 },
 
+/* 끼어들기 동료 — 여섯이 모이기 전(1부)에는 일행 밖의 둘이 돕는다. 여섯이 되면 출전하지 않은 한 명이 이 자리를 잇는다 */
+cutins:{
+  ember:{name:'여명의 불씨', color:'#ffd54a', from:'s2Started', kind:'heal', pow:0.25, line:'품고 온 여명의 불씨가 타올라 모두를 데운다. (전원 회복)'},
+  lord: {name:'그림자 군주', color:'#b48cff', from:'lordTold',  kind:'strike', aoe:2.2, single:3.6, line:'군주가 붙여 보낸 그림자가 적을 벤다!'},
+},
 starts:{
   /* 시즌 1을 끝낸 기록 없이 시즌 2부터 시작할 때의 일행: 2차 전직까지 마친 레벨 32. 장비는 ev_p4_start 가 가진 것 중 가장 좋은 것으로 채운다 */
   4:()=>{ const road={ '테리':'guardian', '카엘':'archsage', '미아':'highpriest', '코르':'sniper' };
@@ -490,6 +495,8 @@ events:{
       say('그림자 군주','가서 보아라. 이 아이들과 함께. 정말 이 불 때문이라면 — 그때는 내가 직접 그 땅에 가서 값을 묻겠다.',LORD),
       say('코르','끄겠다는 말은 끝까지 안 하네.',C),
       say('그림자 군주','끄겠다고 하면 거짓이니까. 거짓 약속은 삼백 해 전에 다 썼다.',LORD),
+      say('그림자 군주','대신 내 그림자 한 자락을 붙여 보내마. 싸움이 기울면 끼어들 것이다.',LORD),
+      "(이제부터 그림자 군주가 싸움에 끼어든다.)",
       "— 제4장 완료 —",
       "살레나 항으로 돌아가, 얼어붙은 부두 끝 ▣ 북쪽 곶으로 가자." ], ()=>{ saveGame(); }); },
 

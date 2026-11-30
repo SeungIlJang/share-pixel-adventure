@@ -351,7 +351,7 @@ areas:{
     npcs:[], warps:[ {x:15,y:5,to:'arg2',tx:13,ty:4,label:'마을'},
             {x:23,y:5,to:'salena',tx:2,ty:5,label:'살레나',event:'ev_wedge',eventFlag:'ch7done'} ],
     loot:{'15,11':{gold:220,item:'hiPotion'},'25,17':{gold:180,item:'ether'},'31,17':{gold:300,item:'hiPotion'}},
-    eventTile:'ev_wedge', eventDone:'ch7done', onEnter:'ev_oldroad_enter' },
+    eventTile:'ev_wedge', eventMob:'wedgeguard', eventDone:'ch7done', onEnter:'ev_oldroad_enter' },
 
   salena:{ name:'살레나 항', theme:'town', tiles:'harbor', bgm:'town', hud:'2부 8장', pal:PAL.harbor,
     src:[ "1111111111111111","1000000000000001","1011100110011101","1000000000000001",
@@ -382,7 +382,7 @@ areas:{
     enc:{ pool:['tideSlime','drowned','hullCreeper'], rate:0.24, pow:1.08, hpw:1.25 }, respawn:{x:14,y:5},
     npcs:[], warps:[ {x:15,y:5,to:'salena',tx:8,ty:8,label:'항구'} ],
     loot:{'25,5':{gold:240,item:'hiPotion'},'15,13':{gold:200,item:'revive'},'9,17':{item:'starCirclet'},'1,17':{gold:500,item:'hiEther'}},
-    eventTile:'ev_tide', eventDone:'ch8done', onEnter:'ev_docks_enter' },
+    eventTile:'ev_tide', eventMob:'tidecaller', eventDone:'ch8done', onEnter:'ev_docks_enter' },
 
   dunes:{ name:'모래 바다', theme:'ash', tiles:'desert', bgm:'field', hud:'2부 9장', pal:PAL.dunes,
     src:[ "111111111111111111111111111111111","100002221122222210000221110000001","100002221220000000000222100000001",
@@ -414,7 +414,7 @@ areas:{
         "기록판: 『우리는 그중 하나를 찾았고, 여명이라 불렀다.』" ]} ],
     warps:[ {x:31,y:5,to:'dunes',tx:22,ty:5,label:'사막'} ],
     loot:{'9,11':{gold:280,item:'hiEther'},'15,13':{gold:240,item:'revive'},'9,17':{item:'archRing'},'25,17':{gold:600,item:'hiPotion'}},
-    eventTile:'ev_archivist', eventDone:'ch9done', onEnter:'ev_archive_enter' },
+    eventTile:'ev_archivist', eventMob:'archivist', eventDone:'ch9done', onEnter:'ev_archive_enter' },
 
   canyon:{ name:'붉은 협곡', theme:'ash', tiles:'canyon', bgm:'field', hud:'2부 10장', pal:PAL.canyon,
     src:[ "111111111111111111111111111111111","112222211122222111000222112000001","122000000000022200000222122000001",
@@ -428,7 +428,7 @@ areas:{
     npcs:[], warps:[ {x:7,y:17,to:'dunes',tx:30,ty:17,label:'사막'},
             {x:23,y:17,to:'snowpass',tx:14,ty:11,label:'설산',event:'ev_garn',eventFlag:'ch10done'} ],
     loot:{'25,5':{gold:300,item:'hiPotion'},'9,17':{gold:260,item:'hiEther'},'17,5':{item:'heroRing'}},
-    eventTile:'ev_garn', eventDone:'ch10done', onEnter:'ev_canyon_enter' },
+    eventTile:'ev_garn', eventMob:'garn', eventDone:'ch10done', onEnter:'ev_canyon_enter' },
 
   snowpass:{ name:'설산 고갯길', theme:'ash', tiles:'snow', bgm:'field', hud:'2부 11장', pal:PAL.snow,
     src:[ "111111111111111111111111111111111","100002221122222211000222112000001","100002220000022200070222022000001",
@@ -471,7 +471,7 @@ areas:{
     enc:{ pool:['frostWolf','iceWraith','snowSentinel'], rate:0.24, pow:1.12, hpw:1.35 }, respawn:{x:6,y:5},
     npcs:[], warps:[ {x:7,y:5,to:'abbey',tx:8,ty:8,label:'수도원'} ],
     loot:{'25,5':{gold:340,item:'hiEther'},'15,7':{gold:300,item:'revive'},'9,11':{item:'starRobe'},'25,17':{gold:800,item:'hiEther'}},
-    eventTile:'ev_frost', eventDone:'ch11done', onEnter:'ev_crypt_enter' },
+    eventTile:'ev_frost', eventMob:'frostApostle', eventDone:'ch11done', onEnter:'ev_crypt_enter' },
 
   capital:{ name:'왕도 아르센', theme:'town', tiles:'capital', bgm:'town', hud:'2부 12장', pal:PAL.capital,
     src:[ "1111111111111111","1000000000000001","1011101001011101","1000000000000001",
@@ -501,7 +501,7 @@ areas:{
     enc:{ pool:['royalShade','palaceGuard','crownPhantom'], rate:0.24, pow:1.06, hpw:1.12 }, respawn:{x:6,y:5},
     npcs:[], warps:[ {x:7,y:5,to:'capital',tx:8,ty:2,label:'왕도'} ],
     loot:{'25,5':{gold:360,item:'hiPotion'},'7,13':{gold:320,item:'hiEther'},'1,17':{item:'zephyrRing'},'1,11':{gold:1000,item:'hiPotion'}},
-    eventTile:'ev_crown', eventDone:'ch12done', onEnter:'ev_palace_enter' },
+    eventTile:'ev_crown', eventMob:'crownApostle', eventDone:'ch12done', onEnter:'ev_palace_enter' },
 
   sealgrove:{ name:'봉인의 숲', theme:'forest', tiles:'sealgrove', bgm:'rift', hud:'2부 13장', pal:PAL.sealgrove,
     src:[ "111111111111111111111111111111111","100000011220000011000222112222211","100000000220000010000222100002221",
@@ -515,7 +515,7 @@ areas:{
     npcs:[], warps:[ {x:7,y:5,to:'capital',tx:13,ty:5,label:'왕도'},
             {x:23,y:17,to:'riftgate',tx:6,ty:23,label:'균열',event:'ev_lord',eventFlag:'ch13done'} ],
     loot:{'15,17':{gold:380,item:'hiPotion'},'31,5':{gold:340,item:'revive'},'7,17':{gold:900,item:'hiEther'}},
-    eventTile:'ev_lord', eventDone:'ch13done', onEnter:'ev_seal_enter' },
+    eventTile:'ev_lord', eventMob:'lord', eventDone:'ch13done', onEnter:'ev_seal_enter' },
 
   riftgate:{ name:'균열의 문', theme:'rift', tiles:'rift', bgm:'rift', hud:'2부 14장', pal:PAL.rift,
     src:[ "111111111111111111111111111111111","110002221100022112200000112222211","100002221000022212200000022000001",
@@ -531,7 +531,7 @@ areas:{
     npcs:[], warps:[ {x:7,y:23,to:'sealgrove',tx:22,ty:17,label:'숲'},
             {x:15,y:23,to:'ashfield',tx:6,ty:5,label:'균열',when:'part2Clear'} ], /* 문지기를 쓰러뜨린 뒤에는 그 자리가 저편으로 가는 길 */
     loot:{'17,23':{gold:400,item:'hiEther'},'25,23':{gold:380,item:'revive'},'17,5':{gold:360,item:'hiPotion'},'15,5':{gold:1200,item:'revive'},'1,5':{item:'hiPotion'}},
-    eventTile:'ev_gateboss', eventDone:'ch14done', onEnter:'ev_gate_enter' },
+    eventTile:'ev_gateboss', eventMob:'gatekeeper', eventDone:'ch14done', onEnter:'ev_gate_enter' },
 },
 
 /* ================= 2부 시작(타이틀 "2부부터 시작") — 1부를 마친 표준 파티 ================= */

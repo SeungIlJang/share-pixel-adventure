@@ -259,7 +259,7 @@ equip:{
   ashSword: {name:'잿빛검',        slot:'weapon',cls:['검사'],atk:40,price:1600},
   ashStaff: {name:'잿빛 지팡이',   slot:'weapon',cls:['주술사','치유사'],mag:40,price:1600},
   ashBow:   {name:'잿빛궁',        slot:'weapon',cls:['궁수'],atk:40,price:1600},
-  spareBow: {name:'코르의 예비 활', slot:'weapon',cls:['궁수'],atk:36,uniq:1,price:0}, /* 가른이 빌려 들고 합류한다. 떠나면 가방으로 돌아온다 */
+  spareBow: {name:'코르의 예비 활', slot:'weapon',cls:['궁수'],atk:36,uniq:1,keep:1,price:0}, /* 가른이 빌려 들고 합류한다. 떠나면 가방으로 돌아온다 */
   ashPlate: {name:'잿빛 갑주',     slot:'armor',def:26,price:1500},
   ashRobe:  {name:'잿빛 로브',     slot:'armor',def:16,mag:9,price:1300},
   ashHelm:  {name:'잿빛 투구',     slot:'head',def:13,price:900},
@@ -345,7 +345,7 @@ areas:{
     enc:{ pool:['formless','lampMoth','hollowGuard'], rate:0.22, pow:1.0, hpw:1.15 }, respawn:{x:4,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'lamptown',tx:8,ty:8,label:'마을'} ],
     loot:{'20,10':{item:'ashRobe'},'28,18':{gold:1500,item:'hiEther'}},
-    eventTile:'ev_returner', eventDone:'ch15done', onEnter:'ev_dead_enter' },
+    eventTile:'ev_returner', eventMob:'returner', eventDone:'ch15done', onEnter:'ev_dead_enter' },
 
   /* ---- 제16장 ---- */
   valeroad:{ name:'잃은 자들의 골짜기', theme:'ash', tiles:'vale', bgm:'rift', hud:'3부 16장', pal:PAL.vale,
@@ -398,7 +398,7 @@ areas:{
     enc:{ pool:['faceless','valeBrute','lampEater'], rate:0.22, pow:1.35, hpw:1.3 }, respawn:{x:4,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'hollowrest',tx:8,ty:8,label:'쉼터'} ],
     loot:{'26,6':{item:'guardSeed'},'2,14':{gold:1800,item:'hiPotion'},'2,18':{item:'lifeSeed'}},
-    eventTile:'ev_throng', eventDone:'ch16done', onEnter:'ev_deep_enter' },
+    eventTile:'ev_throng', eventMob:'throng', eventDone:'ch16done', onEnter:'ev_deep_enter' },
 
   /* ---- 제17장 ---- */
   cinderpath:{ name:'불티 날리는 길', theme:'ash', tiles:'cinder', bgm:'rift', hud:'3부 17장', pal:PAL.cinder,
@@ -454,7 +454,7 @@ areas:{
     enc:{ pool:['mothKin','waxGuard','sootCreep'], rate:0.22, pow:1.1, hpw:1.15 }, respawn:{x:4,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'lampcity',tx:9,ty:8,label:'도시'} ],
     loot:{'12,12':{item:'lampRobe'},'20,18':{gold:2000,item:'lifeSeed'}},
-    eventTile:'ev_queen', eventDone:'ch17done', onEnter:'ev_tower_enter' },
+    eventTile:'ev_queen', eventMob:'mothQueen', eventDone:'ch17done', onEnter:'ev_tower_enter' },
 
   /* ---- 제18장 ---- */
   archivehall:{ name:'선조들의 서고', theme:'temple', tiles:'archive', bgm:'dungeon', hud:'3부 18장', pal:PAL.book,
@@ -484,7 +484,7 @@ areas:{
     enc:{ pool:['oathGuard','dustGolem','inkWraith'], rate:0.22, pow:1.0, hpw:1.0 }, respawn:{x:4,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'archivehall',tx:38,ty:11,label:'서고'} ],
     loot:{'16,10':{item:'guardSeed'},'28,16':{gold:2500,item:'powerSeed'}},
-    eventTile:'ev_oath', eventDone:'ch18done', onEnter:'ev_vault_enter' },
+    eventTile:'ev_oath', eventMob:'oathEcho', eventDone:'ch18done', onEnter:'ev_vault_enter' },
 
   /* ---- 제19장 ---- */
   kingsroad:{ name:'왕의 길', theme:'ash', tiles:'road', bgm:'rift', hud:'3부 19장', pal:PAL.road,
@@ -536,7 +536,7 @@ areas:{
     enc:{ pool:['keepKnight','keepMage','throneGolem','keepShade'], rate:0.22, pow:1.0, hpw:1.1 }, respawn:{x:4,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'oathcourt',tx:13,ty:5,label:'뜰'} ],
     loot:{'10,10':{item:'powerSeed'}},
-    eventTile:'ev_lord2', eventDone:'ch20done', onEnter:'ev_keep_enter' },
+    eventTile:'ev_lord2', eventMob:'lord2', eventDone:'ch20done', onEnter:'ev_keep_enter' },
 
   /* ---- 제21장 ---- */
   sourcepath:{ name:'처음 빛의 길', theme:'ash', tiles:'source', bgm:'rift', hud:'3부 21장', pal:PAL.dusk,
@@ -568,7 +568,7 @@ areas:{
     warps:[ {x:2,y:2,to:'sourcepath',tx:38,ty:5,label:'길'},
             {x:12,y:10,to:'dawnstair',tx:6,ty:2,label:'계단',when:'ch21done'} ],
     loot:{'14,10':{item:'lifeSeed'}},
-    eventTile:'ev_gnaw', eventDone:'ch21done', onEnter:'ev_core_enter' },
+    eventTile:'ev_gnaw', eventMob:'gnawer', eventDone:'ch21done', onEnter:'ev_core_enter' },
 
   /* ---- 제22장 ---- 장치 없이 내려가기만 하는 마지막 길. 들머리에 제단 */
   dawnstair:{ name:'여명의 계단', theme:'temple', tiles:'stair', bgm:'dungeon', hud:'3부 22장', pal:PAL.stair,
@@ -583,7 +583,7 @@ areas:{
     enc:{ pool:['famineBit','famineMaw','famineShade','famineEye'], rate:0.22, pow:1.25, hpw:1.3 }, respawn:{x:6,y:2},
     npcs:[], warps:[ {x:2,y:2,to:'sourcecore',tx:16,ty:10,label:'근원'} ],
     loot:{'2,6':{item:'powerSeed'},'32,10':{gold:3000,item:'guardSeed'}},
-    eventTile:'ev_famine', eventDone:'ch22done', onEnter:'ev_stair_enter' },
+    eventTile:'ev_famine', eventMob:'famine', eventDone:'ch22done', onEnter:'ev_stair_enter' },
 },
 
 starts:{
