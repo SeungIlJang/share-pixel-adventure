@@ -15,6 +15,8 @@ const ASSETS = [
   './data/part2.js',
   './data/part3.js',
   './data/part4.js',
+  './data/part5.js',
+  './data/part6.js',
   './data/art.js',
   './data/lang-en.js',
   './data/lang-ja.js'

@@ -143,7 +143,7 @@ equip:{
   emberCharm:{name:'불씨 부적',     slot:'ring', def:6,mag:3,fx:'thawWard',price:2600},
   dawnBell:  {name:'새벽 종',       slot:'ring', atk:6,mag:6,fx:'dawnUp',price:3200},
   fisherHook:{name:'삼백 해 묵은 낚싯바늘',slot:'ring', atk:9,spd:4,fx:'critUp',uniq:1,price:0},
-  captainCoat:{name:'멈춘 선장의 외투', slot:'armor',def:34,mag:8,fx:'thawWard',uniq:1,price:0},
+  stillCoat:{name:'멈춘 선장의 외투', slot:'armor',def:34,mag:8,fx:'thawWard',uniq:1,price:0},
   /* 사나가 들고 오는 작살 */
   oldHarpoon:{name:'낡은 작살',     slot:'weapon',cls:['창술사'],atk:54,price:2600},
   /* 10단계(서리) — 곶 마을 「끝물」 */
@@ -183,7 +183,7 @@ thaws:{
   hold:{ area:'stillfleet', x:30, y:1, name:'멈춘 선창',
     look:['얼음에 통째로 잠긴 선창 문. 틈새로 삼백 해 전의 짐이 그대로 보인다.'],
     after:['얼음이 녹아 문이 열린다. 묵은 밧줄이 삭아 끊어지며 짐이 쏟아진다.','쓸 만한 것은 선장의 외투 한 벌과 은화 자루뿐이다. 나머지는 손대자 먼지가 되었다.'],
-    reward:{gold:4000,items:{captainCoat:1}}, note:'삼백 해 묵은 짐이 풀렸다. 대부분은 먼지가 되었다.' },
+    reward:{gold:4000,items:{stillCoat:1}}, note:'삼백 해 묵은 짐이 풀렸다. 대부분은 먼지가 되었다.' },
   bird:{ area:'icesea1', x:38, y:1, name:'멈춘 길잡이 새',
     look:['날개를 편 채 허공에 얼어붙은 새 한 마리. 부리가 남쪽을 가리키고 있다.'],
     after:['새가 한 번 크게 운다. 그리고 가리키던 쪽으로 — 남쪽으로 날아간다.','새가 떠 있던 자리 아래 얼음에서, 누군가 묻어 둔 열매 주머니가 드러났다.'],
@@ -399,7 +399,8 @@ areas:{
       {x:9,y:4,color:'#9fb4c8',name:'멈춘 사람',look:'stillFolk',lines:[
         "걸어가다 멈춘 사람. 한 발이 앞에 나가 있고, 손은 누군가를 부르다 만 모양이다. 눈은 뜨고 있다.",
         "숨은 쉬지 않는다. 그런데 차갑지도 않다. 삼백 해 전 어느 저녁의 한 걸음이, 여기 그대로 서 있다." ]} ],
-    warps:[ {x:1,y:5,to:'seagate',tx:30,ty:23,label:'관문'} ],
+    warps:[ {x:1,y:5,to:'seagate',tx:30,ty:23,label:'관문'},
+            {x:14,y:5,to:'firstfrost',tx:2,ty:5,label:'첫서리',when:'part4Clear'} ], /* 2부로 가는 길 */
     onEnter:'ev_s2_end' },
 },
 
@@ -672,7 +673,7 @@ events:{
       say('사나','첫서리. 이 길로 반나절. 가자.',SANA),
       "— 시즌 2 「떨어진 빛들」 · 제1부 「답하는 빛」 끝 —",
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
-      "제2부 「멈춘 땅」은 준비하고 있습니다. 지금까지의 기록은 저장되어 있습니다." ],
+      "제2부 「멈춘 땅」으로 이어집니다 — 기슭 동쪽 ▣ 길로 나서면 첫서리 마을입니다." ],
       ()=>{ F.part4Clear=true; saveGame(); }); },
 },
 });
