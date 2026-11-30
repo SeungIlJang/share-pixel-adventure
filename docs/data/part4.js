@@ -81,33 +81,33 @@ enemies:{
   whaleSoul:{elite:'whalegrave',name:'얼지 않는 고래의 넋',hp:44000,atk:215,mag:200,def:64,spd:18,exp:10500,gold:5200,color:'#d8e8f0',boss:true,weak:'bolt',resist:'ice',look:'brute',big:2,palx:{b:'#c8dce8',B:'#8aa4b8',l:'#ffffff',e:'#ffc870'},atkFx:'smash',moves:['esmash','emagic','efocus','eaoe','edrain','echarge','eblast']},
   /* 1장 — 얼어붙은 부두: 날다 멈추고, 솟다 멈춘 것들. 불에 약하다 */
   frostGull:  {weak:'arrow',name:'서리 갈매기',  ...reg(23,{hp:.75,spd:19}),      color:'#c8dce8',look:'bat',palx:{b:'#c8dce8',B:'#8aa4b8',l:'#ffffff'}},
-  iceCrab:    {weak:'fire',resist:'arrow',name:'얼음 게',...reg(23,{hp:1.3,def:1.3,spd:9,atk:.9}),color:'#7ab8d0',look:'scarab',palx:{g:'#7ab8d0',G:'#4a8098',l:'#d8f4ff',w:'#ffffff',e:'#1a2a3a'}},
-  stillSpray: {weak:'fire', name:'멈춘 물보라',  ...reg(23,{hp:.9,mag:1.12}),     color:'#9ad8ec',look:'slime',palx:{g:'#9ad8ec',G:'#5a9cb8',l:'#e8fbff',w:'#ffffff'},aiMagic:0.5},
-  bigIceCrab: {atkFx:'smash',weak:'fire',moves:['eatk','esmash','efocus','eflurry','eaoe'],enrage:0.35,name:'큰 얼음 게',...bos(23), hp:16000,atk:158,mag:138, color:'#5aa0c0',look:'scarab',big:2,palx:{g:'#5aa0c0',G:'#34708c',l:'#c8f0ff',w:'#ffffff',e:'#1a2a3a'}},
+  iceCrab:    {aiSlow:0.3, weak:'fire',resist:'arrow',name:'얼음 게',...reg(23,{hp:1.3,def:1.3,spd:9,atk:.9}),color:'#7ab8d0',look:'scarab',palx:{g:'#7ab8d0',G:'#4a8098',l:'#d8f4ff',w:'#ffffff',e:'#1a2a3a'}},
+  stillSpray: {aiFreeze:0.3, weak:'fire', name:'멈춘 물보라',  ...reg(23,{hp:.9,mag:1.12}),     color:'#9ad8ec',look:'slime',palx:{g:'#9ad8ec',G:'#5a9cb8',l:'#e8fbff',w:'#ffffff'},aiMagic:0.5},
+  bigIceCrab: {atkFx:'smash',weak:'fire',moves:['eatk','esmash','efocus','eflurry','eaoe','eslow'],enrage:0.35,name:'큰 얼음 게',...bos(23), hp:16000,atk:158,mag:138, color:'#5aa0c0',look:'scarab',big:2,palx:{g:'#5aa0c0',G:'#34708c',l:'#c8f0ff',w:'#ffffff',e:'#1a2a3a'}},
   /* 2장 — 멈춘 등대섬 */
   frostBat:   {weak:'arrow',name:'서리 박쥐',    ...reg(24,{hp:.75,spd:20}),      color:'#8ab0c8',look:'bat',palx:{b:'#8ab0c8',B:'#56788e',l:'#d0ecf8'}},
-  lightShade: {weak:'fire', name:'등대 그림자',  ...reg(24,{hp:1.0,spd:15}),      color:'#3a5a78',look:'shade',palx:{g:'#3a5a78',G:'#22384e',e:'#8ff0ff'},aiMagic:0.35},
+  lightShade: {undying:1, weak:'fire', name:'등대 그림자',  ...reg(24,{hp:1.0,spd:15}),      color:'#3a5a78',look:'shade',palx:{g:'#3a5a78',G:'#22384e',e:'#8ff0ff'},aiMagic:0.35},
   sanaFoe:    {atkFx:'blade',weak:null,moves:['eatk','eflurry','echarge','eblast','eatk','esmash'],enrage:0.3,name:'사나',...bos(24,{spd:15}), hp:15000,atk:185,mag:160, color:'#7fd6d0',look:'raider',big:1,palx:{b:'#7fd6d0',B:'#3f858e',e:'#b98a5a'}},
   /* 5장 — 얼음 바다와 멈춘 선단 */
   iceWolf:    {weak:'fire', name:'빙판 늑대',    ...reg(25,{hp:.9,spd:17}),       color:'#a8c8dc',look:'wolf',palx:{f:'#a8c8dc',F:'#6a8ca4',l:'#f0fbff',e:'#8ff0ff'}},
   snowHare:   {weak:'fire', name:'뿔 눈토끼',    ...reg(25,{hp:.7,spd:22,atk:1.05}),color:'#f0f4f8',look:'wolf',palx:{f:'#f0f4f8',F:'#b0bcc8',l:'#ffffff',e:'#ff8aa0'}},
-  frostHusk:  {weak:'fire', name:'서리 허물',    ...reg(26,{hp:1.2}),             color:'#b0d0e0',look:'phantom',palx:{p:'#b0d0e0',P:'#6e92a8',e:'#ffffff'},aiMagic:0.3},
-  sailGhost:  {weak:'bolt', name:'돛 유령',      ...reg(26,{hp:.85,mag:1.15}),    color:'#d0d8e0',look:'wraith',palx:{g:'#d0d8e0',G:'#8a96a4',l:'#ffffff',e:'#8ff0ff'},aiMagic:0.55},
-  collectorHound:{weak:'bolt',name:'수집관의 사냥개',...reg(26,{hp:1.0,spd:18,atk:1.08}),color:'#2a2a34',look:'wolf',palx:{f:'#34343e',F:'#1c1c24',l:'#c9a24a',e:'#8ff0ff'}},
+  frostHusk:  {undying:1, weak:'fire', name:'서리 허물',    ...reg(26,{hp:1.2}),             color:'#b0d0e0',look:'phantom',palx:{p:'#b0d0e0',P:'#6e92a8',e:'#ffffff'},aiMagic:0.3},
+  sailGhost:  {undying:1, weak:'bolt', name:'돛 유령',      ...reg(26,{hp:.85,mag:1.15}),    color:'#d0d8e0',look:'wraith',palx:{g:'#d0d8e0',G:'#8a96a4',l:'#ffffff',e:'#8ff0ff'},aiMagic:0.55},
+  collectorHound:{aiSlow:0.25, weak:'bolt',name:'수집관의 사냥개',...reg(26,{hp:1.0,spd:18,atk:1.08}),color:'#2a2a34',look:'wolf',palx:{f:'#34343e',F:'#1c1c24',l:'#c9a24a',e:'#8ff0ff'}},
   houndChief: {atkFx:'claw',weak:'bolt',moves:['eflurry','eatk','evenom','echarge','eblast'],enrage:0.35,name:'사냥개 대장',...bos(26,{spd:13}), hp:30000,atk:205,mag:172, color:'#22222c',look:'wolf',big:2,palx:{f:'#2c2c36',F:'#16161c',l:'#c9a24a',e:'#8ff0ff'}},
   /* 6장 — 눈보라와 고래 무덤, 바람벽 */
-  blizzardWisp:{weak:'fire',resist:'ice',name:'눈보라 정령',...reg(27,{hp:.8,mag:1.18,spd:16}),color:'#d8f0fa',look:'gale',palx:{a:'#d8f0fa',A:'#94b8cc',l:'#ffffff',e:'#5ad0f0'},aiMagic:0.6},
-  underIce:   {weak:'bolt', name:'얼음 밑 그림자',...reg(27,{hp:1.1,spd:15}),     color:'#1e3850',look:'shade',palx:{g:'#28486a',G:'#142638',e:'#8ff0ff'},aiMagic:0.3},
-  boneCrab:   {weak:'fire',resist:'arrow',name:'뼈 게',...reg(27,{hp:1.3,def:1.35,spd:9}),color:'#d8d4c4',look:'scarab',palx:{g:'#d8d4c4',G:'#9a9684',l:'#ffffff',w:'#ffffff',e:'#1a2a3a'}},
-  boneWarden: {weak:'bolt',resist:'arrow',name:'고래 뼈 수호상',...reg(27,{hp:1.45,def:1.3,spd:9}),color:'#c8c4b0',look:'sentinel',palx:{g:'#c8c4b0',G:'#8a8674',l:'#f4f0e0',e:'#8ff0ff'}},
-  gustWisp:   {weak:'fire',resist:'ice',name:'문지기의 눈발',...reg(28,{hp:.6,mag:.8,spd:15}),color:'#e8f6fc',look:'gale',palx:{a:'#e8f6fc',A:'#a8c8d8',l:'#ffffff',e:'#5ad0f0'},aiMagic:0.5}, /* 보스전에만 나오는 약한 졸개 */
+  blizzardWisp:{aiFreeze:0.3, weak:'fire',resist:'ice',name:'눈보라 정령',...reg(27,{hp:.8,mag:1.18,spd:16}),color:'#d8f0fa',look:'gale',palx:{a:'#d8f0fa',A:'#94b8cc',l:'#ffffff',e:'#5ad0f0'},aiMagic:0.6},
+  underIce:   {aiFreeze:0.25, weak:'bolt', name:'얼음 밑 그림자',...reg(27,{hp:1.1,spd:15}),     color:'#1e3850',look:'shade',palx:{g:'#28486a',G:'#142638',e:'#8ff0ff'},aiMagic:0.3},
+  boneCrab:   {aiSlow:0.3, weak:'fire',resist:'arrow',name:'뼈 게',...reg(27,{hp:1.3,def:1.35,spd:9}),color:'#d8d4c4',look:'scarab',palx:{g:'#d8d4c4',G:'#9a9684',l:'#ffffff',w:'#ffffff',e:'#1a2a3a'}},
+  boneWarden: {undying:1, weak:'bolt',resist:'arrow',name:'고래 뼈 수호상',...reg(27,{hp:1.45,def:1.3,spd:9}),color:'#c8c4b0',look:'sentinel',palx:{g:'#c8c4b0',G:'#8a8674',l:'#f4f0e0',e:'#8ff0ff'}},
+  gustWisp:   {aiFreeze:0.3, weak:'fire',resist:'ice',name:'문지기의 눈발',...reg(28,{hp:.6,mag:.8,spd:15}),color:'#e8f6fc',look:'gale',palx:{a:'#e8f6fc',A:'#a8c8d8',l:'#ffffff',e:'#5ad0f0'},aiMagic:0.5}, /* 보스전에만 나오는 약한 졸개 */
   windSwift:  {weak:'arrow',name:'바람 칼새',    ...reg(28,{hp:.75,spd:23}),      color:'#a0d0e4',look:'bat',palx:{b:'#a0d0e4',B:'#6494ac',l:'#e8fbff'}},
   frostGiant: {weak:'fire', name:'작은 서리 거인',...reg(28,{hp:1.55,atk:1.12,spd:8}),color:'#7aa4c0',look:'brute',palx:{b:'#7aa4c0',B:'#4a7088',l:'#d0ecf8',e:'#8ff0ff'}},
-  windGate:   {atkFx:'wind',weak:'fire',resist:'ice',moves:['emagic','eaoe','echarge','eblast','ecurse','eflurry'],enrage:0.35,name:'바람벽의 문지기',...bos(28,{spd:12}), hp:32000,atk:188,mag:158, color:'#c8e8f8',look:'gale',big:2,palx:{a:'#c8e8f8',A:'#80a8c0',l:'#ffffff',e:'#5ad0f0'}},
+  windGate:   {atkFx:'wind',weak:'fire',resist:'ice',moves:['emagic','eaoe','echarge','eblast','ecurse','eflurry','efreeze'],enrage:0.35,name:'바람벽의 문지기',...bos(28,{spd:12}), hp:32000,atk:188,mag:158, color:'#c8e8f8',look:'gale',big:2,palx:{a:'#c8e8f8',A:'#80a8c0',l:'#ffffff',e:'#5ad0f0'}},
   /* 7장 — 바다 끝 관문: 칼릭의 무리. 검정과 놋쇠색. 번개에 약하다 */
   collectorHand:{weak:'bolt',resist:'arrow',name:'수집 일꾼',...reg(29,{hp:1.25,def:1.3,atk:.78}),color:'#2a2a34',look:'raider',palx:{b:'#30303c',B:'#1a1a22',e:'#c9a24a'}},
   reapLantern:{weak:'bolt', name:'거둠 등롱',    ...reg(29,{hp:.85,mag:1.2,spd:15}),color:'#c9a24a',look:'phantom',palx:{p:'#c9a24a',P:'#8a6c28',e:'#8ff0ff'},aiMagic:0.6},
-  scaleCollector:{atkFx:'dark',weak:'bolt',moves:['eatk','ecurse','echarge','eblast','edrain','esmash'],enrage:0.4,name:'저울의 수집관',...bos(29,{spd:11}), hp:40000,atk:185,mag:165, color:'#1e1e28',look:'gatekeeper',big:2,palx:{g:'#2a2a36',G:'#14141c',e:'#c9a24a'}},
+  scaleCollector:{atkFx:'dark',weak:'bolt',moves:['eatk','ecurse','echarge','eblast','edrain','esmash','efreeze'],enrage:0.4,name:'저울의 수집관',...bos(29,{spd:11}), hp:40000,atk:185,mag:165, color:'#1e1e28',look:'gatekeeper',big:2,palx:{g:'#2a2a36',G:'#14141c',e:'#c9a24a'}},
 },
 
 members:{
@@ -139,6 +139,11 @@ items:{
 },
 
 equip:{
+  /* 시즌 2의 효과 장비 */
+  emberCharm:{name:'불씨 부적',     slot:'ring', def:6,mag:3,fx:'thawWard',price:2600},
+  dawnBell:  {name:'새벽 종',       slot:'ring', atk:6,mag:6,fx:'dawnUp',price:3200},
+  fisherHook:{name:'삼백 해 묵은 낚싯바늘',slot:'ring', atk:9,spd:4,fx:'critUp',uniq:1,price:0},
+  captainCoat:{name:'멈춘 선장의 외투', slot:'armor',def:34,mag:8,fx:'thawWard',uniq:1,price:0},
   /* 사나가 들고 오는 작살 */
   oldHarpoon:{name:'낡은 작살',     slot:'weapon',cls:['창술사'],atk:54,price:2600},
   /* 10단계(서리) — 곶 마을 「끝물」 */
@@ -167,6 +172,22 @@ equip:{
   brassScale:  {name:'놋쇠 저울추',   slot:'ring',atk:8,mag:8,def:4,fx:'goldUp',uniq:1,price:0},
   kingFang:    {name:'왕 늑대의 송곳니',slot:'weapon',cls:['창술사'],atk:72,fx:'critUp',uniq:1,price:0},
   whaleLamp:   {name:'고래의 등불',   slot:'ring',def:8,mag:8,fx:'regen',uniq:1,price:0},
+},
+
+/* 녹일까 말까 — 멈춘 것에 불씨를 써서 녹인다. 1부에는 셋이 있고 불씨는 둘뿐이라, 하나는 멈춘 채로 두고 가야 한다 */
+thaws:{
+  fisher:{ area:'frozenpier', x:18, y:13, name:'멈춘 어부',
+    look:['그물을 던지던 자세 그대로 얼어붙은 어부. 삼백 해째, 그물은 아직 물에 닿지 않았다.'],
+    after:['얼음이 녹자 그물이 마저 날아가 물 위에 펼쳐진다.','어부의 머리가 한꺼번에 하얗게 센다. 그래도 그는 웃으며, 낡은 낚싯바늘 하나를 내민다.'],
+    reward:{items:{fisherHook:1}}, note:'그물을 끝까지 던졌다. 머리는 하얗게 세었지만 웃었다.' },
+  hold:{ area:'stillfleet', x:30, y:1, name:'멈춘 선창',
+    look:['얼음에 통째로 잠긴 선창 문. 틈새로 삼백 해 전의 짐이 그대로 보인다.'],
+    after:['얼음이 녹아 문이 열린다. 묵은 밧줄이 삭아 끊어지며 짐이 쏟아진다.','쓸 만한 것은 선장의 외투 한 벌과 은화 자루뿐이다. 나머지는 손대자 먼지가 되었다.'],
+    reward:{gold:4000,items:{captainCoat:1}}, note:'삼백 해 묵은 짐이 풀렸다. 대부분은 먼지가 되었다.' },
+  bird:{ area:'icesea1', x:38, y:1, name:'멈춘 길잡이 새',
+    look:['날개를 편 채 허공에 얼어붙은 새 한 마리. 부리가 남쪽을 가리키고 있다.'],
+    after:['새가 한 번 크게 운다. 그리고 가리키던 쪽으로 — 남쪽으로 날아간다.','새가 떠 있던 자리 아래 얼음에서, 누군가 묻어 둔 열매 주머니가 드러났다.'],
+    reward:{items:{lifeSeed:2,powerSeed:1}}, note:'남쪽으로 날아갔다. 삼백 해 늦은 길을.' },
 },
 
 drops:{
@@ -257,12 +278,12 @@ areas:{
       {x:10,y:3,color:'#b7a98f',name:'마을 사람',look:'villager',lines:[
         say('마을 사람','얼음 위를 걸을 땐 색을 봐요. 흰 데는 단단하고, 푸르스름한 데는 얇아요. 빠지면 뼛속까지 시려요.',NPC),
         say('마을 사람','사나가 그랬어요. 저 너머에선 아무도 안 늙는다고. 부러워했더니 화를 내더라고요.',NPC) ]},
-      {x:3,y:7,color:'#f0c27a',name:'곶의 상인',look:'armsDealer',glyph:'◇',shop:['megaPotion','megaEther','revive','frostSword','frostStaff','frostBow','frostSpear','frostPlate','frostRobe','frostHelm','powerSeed','wisdomSeed','guardSeed','lifeSeed']} ],
+      {x:3,y:7,color:'#f0c27a',name:'곶의 상인',look:'armsDealer',glyph:'◇',shop:['megaPotion','megaEther','revive','frostSword','frostStaff','frostBow','frostSpear','frostPlate','frostRobe','frostHelm','emberCharm','powerSeed','wisdomSeed','guardSeed','lifeSeed']} ],
     warps:[ {x:1,y:5,to:'frozenpier',tx:18,ty:17,label:'부두'},
             {x:14,y:5,to:'icesea1',tx:6,ty:5,label:'얼음 바다'} ],
     onEnter:'ev_s2_cape_enter' },
 
-  icesea1:{ name:'얼음 바다 · 첫째 날', theme:'ash', tiles:'icesea', bgm:'s2field', cold:1, ice:{slide:[[12,2,19,3],[4,8,7,9]],thin:[[27,1,31,3],[25,14,28,16]]}, hud:'시즌2 5장', pal:PAL.sea, trapMsg:ICE_TRAP,
+  icesea1:{ name:'얼음 바다 · 첫째 날', theme:'ash', tiles:'icesea', bgm:'s2field', cold:1, sled:1, ice:{slide:[[12,2,19,3],[4,8,7,9]],thin:[[27,1,31,3],[25,14,28,16]]}, hud:'시즌2 5장', pal:PAL.sea, trapMsg:ICE_TRAP,
     src:[ "11111111111111111111111111111111111111111","11000000112222251100022112200000100000011","10000000122000000000022202200000100000001",
           "10000000122000000000022202200000100000001","10000000122000001222222212222222100000001","10000000152000001222222111222222100000001",
           "11100111111111111111111111100111111001111","12222221122000001100022211222222112000001","12200000022000001000722202270000122000001",
@@ -306,12 +327,12 @@ areas:{
       {x:12,y:7,color:'#e0b890',name:'작살터 아이',look:'cityChild',child:true,lines:[
         say('작살터 아이','사나 언니 동생은 저 건너 첫서리 마을에 있어. 나랑 동갑이었는데, 난 컸고 걔는 그대로야.',NPC),
         say('작살터 아이','근데 요새 걔가 풀린대. 풀리면… 한꺼번에 늙는 거래. 삼백 해 치를.',NPC) ]},
-      {x:3,y:7,color:'#f0c27a',name:'작살터 상인',look:'armsDealer',glyph:'◇',shop:['megaPotion','megaEther','revive','rimeSword','rimeStaff','rimeBow','rimeSpear','rimePlate','rimeRobe','rimeHelm','powerSeed','wisdomSeed','guardSeed','lifeSeed']} ],
+      {x:3,y:7,color:'#f0c27a',name:'작살터 상인',look:'armsDealer',glyph:'◇',shop:['megaPotion','megaEther','revive','rimeSword','rimeStaff','rimeBow','rimeSpear','rimePlate','rimeRobe','rimeHelm','emberCharm','dawnBell','powerSeed','wisdomSeed','guardSeed','lifeSeed']} ],
     warps:[ {x:1,y:5,to:'stillfleet',tx:6,ty:17,label:'선단'},
             {x:14,y:5,to:'icesea2',tx:6,ty:5,label:'눈보라'} ],
     onEnter:'ev_s2_camp_enter' },
 
-  icesea2:{ name:'얼음 바다 · 깊은 곳', theme:'ash', tiles:'icesea', bgm:'s2field', cold:1, ice:{thin:[[18,14,22,16]],slide:[[27,8,31,9]]}, hud:'시즌2 6장', pal:PAL.storm, trapMsg:ICE_TRAP, noMap:'눈보라 — 지도가 보이지 않는다',
+  icesea2:{ name:'얼음 바다 · 깊은 곳', theme:'ash', tiles:'icesea', bgm:'s2field', cold:1, sled:1, ice:{thin:[[18,14,22,16]],slide:[[27,8,31,9]]}, hud:'시즌2 6장', pal:PAL.storm, trapMsg:ICE_TRAP, noMap:'눈보라 — 지도가 보이지 않는다',
     src:[ "11111111111111111111111111111111111111111","11000000100002221100022212200000122222211","10000000100002220000022202200000022000001",
           "10000000100002220007022202200000022070001","10000000122222221222222212222222122000001","10000000122222211222222212222222122000011",
           "11100111111001111111111111111111111001111","11222221112000001000022112222222122222221","12200000022700001000022202200000022000001",
@@ -339,7 +360,7 @@ areas:{
     npcs:[], warps:[ {x:15,y:5,to:'icesea2',tx:6,ty:17,label:'눈보라'} ],
     onEnter:'ev_s2_whale_enter' },
 
-  windwall:{ name:'바람벽', theme:'ash', tiles:'icesea', bgm:'s2dungeon', cold:1, hud:'시즌2 6장', pal:PAL.storm, noMap:'눈보라 — 지도가 보이지 않는다',
+  windwall:{ name:'바람벽', theme:'ash', tiles:'icesea', bgm:'s2dungeon', cold:1, sled:1, hud:'시즌2 6장', pal:PAL.storm, noMap:'눈보라 — 지도가 보이지 않는다',
     src:[ "111111111111111111111111111111111","110000011220000012222222122222221","100000001220000002200000022000001",
           "100000001220000002207000022000001","100000001222222212200000122000001","110000001222222211200000152000081",
           "111001111111911111100111111111111","122222211100000110000221112000011","100002221000000010070222022000001",

@@ -316,7 +316,7 @@ enemies:{
   wedgeBrute:{name:'쐐기 거수', ...reg(13,{hp:1.5,atk:1.1,spd:8,exp:1.3}),color:'#5a4a7a',look:'brute',palx:{b:'#5a4a7a',B:'#3c3056',l:'#8a7ab0',e:'#c79bff'}},
   nightWolf:{name:'밤의 늑대',  ...reg(13,{hp:.9,spd:15}), color:'#3a3a5a',look:'wolf',palx:{f:'#3a3a5a',F:'#26263e',l:'#6a6a9a',e:'#c79bff'}},
   lostVoice:{name:'잃어버린 목소리',...reg(13,{mag:1.15}), color:'#b0a8d0',look:'wraith',palx:{g:'#b0a8d0',G:'#807aa6',l:'#e8e4ff',e:'#ffb0c0'},aiMagic:0.6},
-  lord:    {weak:null,name:'그림자 군주', hp:999999,atk:420,mag:380,def:60,spd:30,exp:0,gold:0,boss:true,color:'#3a2040',look:'gatekeeper',atkFx:'dark',big:1,palx:{g:'#3a2a4a',G:'#221830',e:'#ff4466'}},
+  lord:    {pic:'lord2',weak:null,name:'그림자 군주', hp:999999,atk:420,mag:380,def:60,spd:30,exp:0,gold:0,boss:true,color:'#3a2040',look:'gatekeeper',atkFx:'dark',big:1,palx:{g:'#3a2a4a',G:'#221830',e:'#ff4466'}},
   /* 14장 균열의 문 */
   gateShade:{name:'문의 그림자',...reg(14,{hp:.9,spd:16}), color:'#7a3a5a',look:'phantom',palx:{p:'#7a3a5a',P:'#52263c',e:'#ffb0a0'}},
   riftBrute:{name:'문턱의 거수',...reg(14,{hp:1.5,atk:1.1,spd:8,exp:1.3}),color:'#7a2a3a',look:'brute',palx:{b:'#7a2a3a',B:'#521a26',l:'#b05a6a',e:'#ffd54a'}},
