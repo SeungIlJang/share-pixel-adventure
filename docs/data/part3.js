@@ -145,12 +145,31 @@ goals:{3:[
   ['ch20done','군주의 성 한가운데 — 옥좌의 방으로 가자'],
   ['ch21done','약속의 뜰 북쪽 길로 빛의 근원에 가자'],
   ['ch22done','근원 안쪽 계단을 내려가 굶주림을 막자'],
+  ['wellDone','이야기를 모두 마쳤다 — 약속의 뜰 ▣ 우물이 열렸다. 숨은 던전 「기억의 우물」 바닥까지 내려가 보자'],
   ['p3After','이야기를 모두 마쳤다 — 숨은 강적(強)과 전리품, 도감을 채워 보자'],
 ]},
 
 /* 숨은 강적(3부) — 길에서 벗어난 곳. 싸우지 않아도 이야기는 진행된다. lv = 권장 레벨(이보다 높으면 강해진다) */
 elites:{ ashfield:{x:23,y:11,id:'firstLost',lv:24}, cinderpath:{x:23,y:17,id:'mirrorKing',lv:27}, kingsroad:{x:23,y:17,id:'oathBreaker',lv:30}, sourcepath:{x:23,y:5,id:'firstDark',lv:32} },
 enemies:{
+  /* ---- 숨은 던전 「기억의 우물」(엔딩 뒤) — art: 그 마물의 그림·약점·행동을 물려받는다. 숫자는 실제 플레이로 맞춘 값이 아니다 ---- */
+  mWolf:    {art:'wolf',       name:'기억 속의 그림자 늑대',  ...reg(23,{spd:14}), weak:'fire'},
+  mCreeper: {art:'creeper',    name:'기억 속의 동굴 포식귀',  ...reg(23,{hp:1.2}), weak:'fire'},
+  mVoidling:{art:'voidling',   name:'기억 속의 심부 그림자',  ...reg(23,{mag:1.1}), weak:'holy', aiMagic:1},
+  mDrowned: {art:'drowned',    name:'기억 속의 익사한 망령',  ...reg(24,{mag:1.1})},
+  mIceWraith:{art:'iceWraith', name:'기억 속의 얼음 망령',    ...reg(24,{spd:13})},
+  mArchGuard:{art:'archGuard', name:'기억 속의 기록고 파수상',...reg(24,{hp:1.25,spd:9}), weak:'bolt'},
+  mHollow:  {art:'hollowGuard',name:'기억 속의 빈 갑주',      ...reg(25,{hp:1.2})},
+  mFaceless:{art:'faceless',   name:'기억 속의 얼굴 없는 자',  ...reg(25,{mag:1.1})},
+  mMoth:    {art:'mothKin',    name:'기억 속의 나방 떼',      ...reg(25,{spd:15,hp:0.85})},
+  mKnight:  {art:'keepKnight', name:'기억 속의 성의 갑주',    ...reg(26,{hp:1.2})},
+  mStatue:  {art:'throneGolem',name:'기억 속의 옥좌의 석상',  ...reg(26,{hp:1.35,spd:8})},
+  mBit:     {art:'famineBit',  name:'기억 속의 굶주림 조각',  ...reg(26,{spd:14,hp:0.85})},
+  mSeal:    {art:'seal3',      name:'기억 속의 종언의 수호물',...bos(22), hp:26000,atk:215,mag:190,def:50,spd:17, weak:'holy', enrage:0.35},
+  mGate:    {art:'gatekeeper', name:'기억 속의 문지기',        ...bos(22), hp:30000,atk:230,mag:205,def:52,spd:18},
+  mQueen:   {art:'mothQueen',  name:'기억 속의 여왕나방',      ...bos(22), hp:32000,atk:245,mag:215,def:54,spd:21},
+  mLord:    {art:'lord2',      name:'기억 속의 군주',          ...bos(22), hp:36000,atk:262,mag:232,def:56,spd:21},
+  sleepless:{atkFx:'dark',weak:'holy',moves:['emagic','ecurse','echarge','eblast','eflurry','edrain','esmash','eaoe'],enrage:0.45,name:'잠들지 않는 기억',...bos(22,{spd:15}), hp:52000,atk:290,mag:262,def:60, color:'#2a3a5a',look:'gale',big:3,palx:{a:'#2a3a5a',A:'#141e36',l:'#9fd8ff',e:'#ffffff'}},
   firstLost:  {elite:'ashfield',  name:'처음 길 잃은 자', hp:9000,atk:150,mag:137,def:37,spd:15,exp:4600,gold:2600,color:'#3a3a52',boss:true,weak:'holy',look:'phantom',big:2,palx:{p:'#44445e',P:'#24243a',e:'#fff3b8'},atkFx:'dark',moves:['eflurry','edrain','ecurse','efocus','eaoe']},
   mirrorKing: {elite:'cinderpath',name:'거울 속의 왕',    hp:14000,atk:216,mag:200,def:44,spd:16,exp:5400,gold:3000,color:'#d8d0b0',boss:true,weak:'holy',resist:'fire',look:'wraith',big:2,palx:{g:'#d8d0b0',G:'#9a9478',l:'#ffffff',e:'#7cc4ff'},atkFx:'dark',moves:['emagic','echarge','eblast','ecurse','efocus']},
   oathBreaker:{elite:'kingsroad', name:'약속을 깬 기사',  hp:19000,atk:256,mag:215,def:48,spd:17,exp:6400,gold:3400,color:'#6a2a3a',boss:true,weak:'bolt',look:'raider',big:2,palx:{b:'#6a2a3a',B:'#421824',e:'#ffe27a'},atkFx:'smash',moves:['esmash','eflurry','echarge','eblast'],enrage:0.4},
@@ -213,6 +232,17 @@ members:{
 },
 
 equip:{
+  /* 숨은 던전 「기억의 우물」 — 샛별 장비보다 한 단계 위 */
+  wellSword: {name:'가라앉은 날',      slot:'weapon',cls:['검사'],atk:60,uniq:1,price:0},
+  wellStaff: {name:'가라앉은 지팡이',  slot:'weapon',cls:['주술사','치유사'],mag:60,uniq:1,price:0},
+  wellBow:   {name:'가라앉은 활',      slot:'weapon',cls:['궁수'],atk:60,uniq:1,price:0},
+  wellPlate: {name:'가라앉은 갑주',    slot:'armor',def:40,fx:'endure',uniq:1,price:0},
+  wellRobe:  {name:'가라앉은 로브',    slot:'armor',def:26,mag:16,fx:'regen',uniq:1,price:0},
+  wellHelm:  {name:'가라앉은 투구',    slot:'head', def:20,fx:'stunWard',uniq:1,price:0},
+  wellRing:  {name:'잠든 기억의 고리', slot:'ring', atk:10,mag:10,def:8,spd:8,fx:'dawn',uniq:1,price:0},
+  /* 보물 지도로 파내는 숨은 장비 */
+  ashLocket: {name:'재 묻은 목걸이',   slot:'ring', atk:8,def:5,fx:'lifeSteal',uniq:1,price:0},
+  emberSpur: {name:'불티 박차',        slot:'feet', spd:9,def:4,fx:'evade',uniq:1,price:0},
   /* 숨은 강적의 고유 장비(3부) */
   lostLantern:{name:'길 잃은 자의 등불',slot:'ring', mag:7,def:6,spd:3,fx:'first',uniq:1,price:0},
   mirrorGuard:{name:'거울 손방패',     slot:'hands',def:11,mag:5,fx:'guardCounter',uniq:1,price:0},
@@ -270,6 +300,8 @@ equip:{
   /* 보스 고유 */
   halenBird:  {name:'할렌의 목각 새',slot:'ring', atk:3,def:5,mag:3,spd:3,fx:'allWard',uniq:1,price:0},
 },
+tmaps:{ tm5:{from:'deadlight:28,18',area:'ashfield',x:9,y:2,item:'ashLocket'}, tm6:{from:'archivehall:1,17',area:'cinderpath',x:38,y:1,item:'emberSpur'} },
+
 drops:{
   returner:{item:'halenBird',done:'ch15done',part:3},
   ashHound:{item:'ashFang',rate:0.05,pity:20}, formless:{item:'hollowCloak',rate:0.05,pity:20}, hollowGuard:{item:'hollowHelm',rate:0.05,pity:20},
@@ -520,7 +552,8 @@ areas:{
       {x:3,y:7,color:'#f0c27a',shade:true,name:'뜰의 상인',shadeLook:'shadeCourtMerchant',glyph:'◇',shop:['hiPotion','hiEther','revive','mornSword','mornStaff','mornBow','mornPlate','mornRobe','mornHelm','powerSeed','wisdomSeed','guardSeed','lifeSeed']} ],
     warps:[ {x:1,y:5,to:'kingsroad',tx:38,ty:5,label:'길'},
             {x:14,y:5,to:'lordkeep',tx:4,ty:2,label:'성문',event:'ev_trial',eventFlag:'ch19done'},
-            {x:7,y:1,to:'sourcepath',tx:6,ty:5,label:'근원',need:'ch20done',block:'성 뒤로 난 길은 군주만이 열 수 있다. 먼저 옥좌의 방으로 가자.'} ],
+            {x:7,y:1,to:'sourcepath',tx:6,ty:5,label:'근원',need:'ch20done',block:'성 뒤로 난 길은 군주만이 열 수 있다. 먼저 옥좌의 방으로 가자.'},
+            {x:7,y:8,to:'well1',tx:3,ty:2,label:'우물',when:'part3Clear'} ], /* 엔딩 뒤에 열리는 숨은 던전 */
     onEnter:'ev_court_enter' },
 
   /* ---- 제20장 ---- 세 겹 고리: 바깥 복도 → 가운데 복도 → 옥좌의 방. 장치는 바깥에 둘, 가운데에 하나 */
@@ -584,6 +617,79 @@ areas:{
     npcs:[], warps:[ {x:2,y:2,to:'sourcecore',tx:16,ty:10,label:'근원'} ],
     loot:{'2,6':{item:'powerSeed'},'32,10':{gold:3000,item:'guardSeed'}},
     eventTile:'ev_famine', eventMob:'famine', eventDone:'ch22done', onEnter:'ev_stair_enter' },
+
+  /* ---- 숨은 던전 「기억의 우물」 — 엔딩 뒤 약속의 뜰에서 내려간다. 지도는 tools/wellmaps.cjs 가 짓는다(손으로 고치지 말 것) ---- */
+  /* WELL-AREAS-BEGIN (자동 생성: node tools/wellmaps.cjs) */
+  well1:{ name:'기억의 우물 · 첫째 굽이', theme:'temple', tiles:'cave', bgm:'dungeon', hud:'우물 1층', pal:PAL.deep,
+    src:[ "111111111111111111111111111111111111","111111111111111111111111111111111111","110030000000222200000000222200005011",
+          "110000000000222200000000222200000011","111111111111111111111111111111110011","111111111111111111111111111111110011",
+          "115000002222000000007000000022220011","110000002222000000000700000022220011","110011111111111111111111111111111111",
+          "110011111111111111111111111111111111","110000222200000050000000002222000011","110000222200000000000000002222000011",
+          "111111111111111111111111111111110011","111111111111111111111111111111110011","110000660000000022220000000070000011",
+          "110000660000000022220000000007000011","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111" ],
+    enc:{ pool:['mWolf','mCreeper','mVoidling'], rate:0.2, pow:1.15, hpw:1.3 }, respawn:{x:3,y:3},
+    npcs:[], warps:[ {x:2,y:2,to:'oathcourt',tx:7,ty:7,label:'뜰',alt:{flag:'s2Started',to:'oathcourt2',tx:2,ty:3}},
+            {x:2,y:14,to:'well2',tx:3,ty:2,label:'아래로'} ],
+    loot:{'32,2':{item:'wellSword'},'2,6':{gold:3000,item:'hiEther'},'16,10':{item:'wellHelm'}},
+    eventTile:'ev_well1', eventMob:'mSeal', eventDone:'well1Done', onEnter:'ev_well_enter' },
+  well2:{ name:'기억의 우물 · 둘째 굽이', theme:'temple', tiles:'crypt', bgm:'dungeon', hud:'우물 2층', pal:PAL.vale,
+    src:[ "111111111111111111111111111111111111","111111111111111111111111111111111111","110030000022220000001150000022220011",
+          "110000000022220000001100000022220011","111111111111111111001111110011110011","111111111111111111001111110011110011",
+          "115000002222000000002200000000000011","110000002222000000002200000000000011","110011111111111111111111111111110011",
+          "110011111111111111111111111111110011","110022220000007000000000222200000011","110022220000000700000000222200000011",
+          "110011111111111111111111111111111111","110011111111111111111111111111111111","110000000022220000501100006600222211",
+          "110000000022220000001100006600222211","111111111111111111001111111100110011","111111111111111111001111111100110011",
+          "110000000000000000000000220000000011","110000000000000000000000220000000011","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111" ],
+    enc:{ pool:['mDrowned','mIceWraith','mArchGuard'], rate:0.2, pow:1.15, hpw:1.3 }, respawn:{x:3,y:3},
+    npcs:[], warps:[ {x:2,y:2,to:'well1',tx:3,ty:14,label:'위로'},
+            {x:22,y:14,to:'well3',tx:3,ty:2,label:'아래로'} ],
+    loot:{'22,2':{item:'wellStaff'},'2,6':{gold:3500,item:'revive'},'18,14':{item:'wellStaff'}},
+    eventTile:'ev_well2', eventMob:'mGate', eventDone:'well2Done' },
+  well3:{ name:'기억의 우물 · 셋째 굽이', theme:'temple', tiles:'tower', bgm:'dungeon', hud:'우물 3층', pal:PAL.glow,
+    src:[ "111111111111111111111111111111111111","111111111111111111111111111111111111","110030000000000022220000000000500011",
+          "110000000000000022220000000000000011","110011111111111111111111111111110011","110011111111111111111111111111110011",
+          "110011500000002222000000000011112211","110011000000002222000000000011112211","112211001111111111111111110000112211",
+          "112211001111111111111111110000112211","112211001100006600002222110000110011","112211001100006600002222110000110011",
+          "110011001111111111111100110011110011","110011001111111111111100110011110011","110011000000007000000000110000000011",
+          "110011000000000700000000110000000011","110011111111111111111111111100111111","110011111111111111111111111100111111",
+          "110000002222000000005000000000000011","110000002222000000000000000000000011","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111" ],
+    enc:{ pool:['mHollow','mFaceless','mMoth'], rate:0.2, pow:1.15, hpw:1.3 }, respawn:{x:3,y:3},
+    npcs:[], warps:[ {x:2,y:2,to:'well2',tx:23,ty:14,label:'위로'},
+            {x:10,y:10,to:'well4',tx:3,ty:2,label:'아래로'} ],
+    loot:{'30,2':{item:'wellRobe'},'6,6':{item:'wellBow'},'20,18':{gold:4000,item:'lifeSeed'}},
+    eventTile:'ev_well3', eventMob:'mQueen', eventDone:'well3Done' },
+  well4:{ name:'기억의 우물 · 넷째 굽이', theme:'temple', tiles:'keep', bgm:'dungeon', hud:'우물 4층', pal:PAL.keep,
+    src:[ "111111111111111111111111111111111111","111111111111111111111111111111111111","110030000022001150000022220000005011",
+          "110000000022001100000022220000000011","110011111111001100111111111111000011","110011111111001100111111111111000011",
+          "110011500000001100000000000011002211","110011000000001100000000000011002211","110011001111111100111111110011002211",
+          "110011001111111100111111110011002211","112200000022220000110000660011000011","112200000022220000110000660011000011",
+          "110011001111111100111111110000001111","110011001111111100111111110000001111","110011000000007000000000002200000011",
+          "110011000000000700000000002200000011","110011111111111111111111111111110011","110011111111111111111111111111110011",
+          "110000000022220000000000500000000011","110000000022220000000000000000000011","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111" ],
+    enc:{ pool:['mKnight','mStatue','mBit'], rate:0.2, pow:1.15, hpw:1.3 }, respawn:{x:3,y:3},
+    npcs:[], warps:[ {x:2,y:2,to:'well3',tx:11,ty:10,label:'위로'},
+            {x:20,y:10,to:'well5',tx:3,ty:4,label:'아래로'} ],
+    loot:{'16,2':{item:'powerSeed'},'32,2':{item:'wellPlate'},'6,6':{item:'guardSeed'},'24,18':{gold:5000,item:'wisdomSeed'}},
+    eventTile:'ev_well4', eventMob:'mLord', eventDone:'well4Done' },
+  well5:{ name:'기억의 우물 · 바닥', theme:'temple', tiles:'source', bgm:'dungeon', hud:'우물 5층', pal:PAL.core,
+    src:[ "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111110000000011111111111111",
+          "111111111111110000000011111111111111","110030000000000000000000660000500011","110000000000000000000000660000000011",
+          "111111111111110000000011111111111111","111111111111110000000011111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111","111111111111111111111111111111111111","111111111111111111111111111111111111",
+          "111111111111111111111111111111111111" ],
+    enc:null, respawn:{x:3,y:5},
+    npcs:[], warps:[ {x:2,y:4,to:'well4',tx:21,ty:10,label:'위로'} ],
+    loot:{'30,4':{gold:8000,item:'lifeSeed'}},
+    eventTile:'ev_well5', eventMob:'sleepless', eventDone:'well5Done' },
+  /* WELL-AREAS-END */
 },
 
 starts:{
@@ -596,6 +702,41 @@ starts:{
 },
 
 events:{
+  /* ---- 숨은 던전 「기억의 우물」 ---- */
+  ev_well_enter:()=>{ if(storyFlags.wellIn) return; storyFlags.wellIn=true;
+    showMsg([
+      "마른 우물 아래로 긴 굽이가 이어진다. 근원이 열린 뒤로, 바닥에서 희미한 빛이 올라온다.",
+      say('카엘','빛이 지나간 자리에는 기억이 가라앉는다고 했어. 우리가 싸운 것들이 저 아래 고여 있는 거야.',K),
+      say('테리','그럼 한 번 더 이기면 되겠네.',T),
+      "(숨은 던전 「기억의 우물」 — 다섯 층. 층마다 예전의 강적이 더 강해져서 기다린다. 권장 Lv32~40, 져도 골드는 잃지 않는다.)" ]); },
+  ev_well1:()=>{ if(storyFlags.well1Done) return; showMsg([
+      "물 밑에 가라앉은 봉인석. 종언의 수호물이 그날 그대로 서 있다.",
+      say('미아','기억이라서 그런지, 그때보다 훨씬 무거워요.',M) ],
+      ()=>{ startBattle(['mSeal'],true,{noPenalty:true,onWin:'ev_well1_after'}); }); },
+  ev_well1_after:()=>{ storyFlags.well1Done=true; saveGame(); showMsg(['기억이 흩어지며, 아래로 내려가는 길이 드러났다.']); },
+  ev_well2:()=>{ if(storyFlags.well2Done) return; showMsg([
+      "문도 없는 자리에 문지기가 서 있다. 지킬 것이 없어도 물러나지 않는다.",
+      say('코르','저건 비켜 달라고 해서 비킬 얼굴이 아니야.',C) ],
+      ()=>{ startBattle(['mGate'],true,{noPenalty:true,onWin:'ev_well2_after'}); }); },
+  ev_well2_after:()=>{ storyFlags.well2Done=true; saveGame(); showMsg(['기억이 흩어지며, 아래로 내려가는 길이 드러났다.']); },
+  ev_well3:()=>{ if(storyFlags.well3Done) return; showMsg([
+      "불도 없는데 나방이 날개를 편다. 품고 있는 것은 꺼진 그릇의 기억이다.",
+      say('코르','이번엔 날개부터 떨어뜨릴게.',C) ],
+      ()=>{ startBattle(['mQueen','mMoth','mMoth'],true,{noPenalty:true,onWin:'ev_well3_after'}); }); },
+  ev_well3_after:()=>{ storyFlags.well3Done=true; saveGame(); showMsg(['기억이 흩어지며, 아래로 내려가는 길이 드러났다.']); },
+  ev_well4:()=>{ if(storyFlags.well4Done) return; showMsg([
+      "옥좌는 없다. 그런데도 군주는 앉아 있던 자세 그대로 일어선다.",
+      say('카엘','진짜 군주는 지금 뜰에 있어. 이건 우리가 기억하는, 가장 무서웠던 군주야.',K) ],
+      ()=>{ startBattle(['mLord'],true,{noPenalty:true,onWin:'ev_well4_after'}); }); },
+  ev_well4_after:()=>{ storyFlags.well4Done=true; saveGame(); showMsg(['기억이 흩어지며, 바닥으로 내려가는 길이 드러났다.']); },
+  ev_well5:()=>{ if(storyFlags.well5Done) return; showMsg([
+      "우물 바닥. 가라앉은 기억들이 한데 엉겨, 누구의 것도 아닌 모습으로 눈을 뜬다.",
+      say('테리','이건 싸운 적이 없는 얼굴인데.',T),
+      say('미아','잊지 못한 것들이 서로를 붙들고 있는 거예요. 놓아 주어야 해요.',M) ],
+      ()=>{ startBattle(['sleepless'],true,{noPenalty:true,onWin:'ev_well5_after'}); }); },
+  ev_well5_after:()=>{ storyFlags.well5Done=true; storyFlags.wellDone=true; inventory.wellRing=(inventory.wellRing||0)+1; saveGame();
+    showMsg([ "엉겨 있던 기억들이 풀려 물 위로 떠오른다. 우물이 처음으로 고요해졌다.",
+      "「잠든 기억의 고리」를 얻었다!", "(숨은 던전 「기억의 우물」을 바닥까지 내려갔다.)" ]); },
   ev_p3_start:()=>{ storyFlags.p3Started=true; loadArea('ashfield',6,5,'right');
     showMsg([
       "— 모두의 픽셀모험 · 제3부 「균열 너머」 —",

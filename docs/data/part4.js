@@ -241,7 +241,8 @@ areas:{
       {x:5,y:7,color:'#8a88a4',name:'뜰지기',look:'shadeWarden',lines:[
         say('뜰지기','뜰이 밝아졌소. 한 해 전에는 내 손도 안 보였는데, 이제는 손금이 보이오.',NPC),
         say('뜰지기','그러니 그 불을 끄라는 말은 — 미안하오, 듣기만 해도 손이 떨리오.',NPC) ]} ],
-    warps:[ {x:8,y:9,to:'wsalena',tx:8,ty:8,label:'물길'} ],
+    warps:[ {x:8,y:9,to:'wsalena',tx:8,ty:8,label:'물길'},
+            {x:1,y:3,to:'well1',tx:3,ty:2,label:'우물'} ], /* 시즌 1의 숨은 던전 「기억의 우물」 — 시즌 2로 넘어온 뒤에도 내려갈 수 있다 */
     onEnter:'ev_s2_court_enter' },
 
   /* ---- 제5장 ---- */

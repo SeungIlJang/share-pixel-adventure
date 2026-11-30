@@ -155,6 +155,9 @@ items:{
   lifeSeed:  {name:'생명의 열매',boost:'maxhp',amt:15,price:1200},
 },
 equip:{
+  /* 보물 지도로 파내는 숨은 장비 */
+  saltCompass:{name:'소금 먹은 나침반',slot:'ring', spd:5,def:3,fx:'first',uniq:1,price:0},
+  sandBead:   {name:'모래 속 유리구슬',slot:'ring', mag:7,def:3,fx:'mpRegen',uniq:1,price:0},
   /* 5단계(룬·별빛) — 살레나 항 */
   runeSword:{name:'룬검',        slot:'weapon',cls:['검사'],atk:26,price:600},
   starStaff:{name:'별빛 지팡이', slot:'weapon',cls:['주술사','치유사'],mag:26,price:600},
@@ -222,6 +225,8 @@ equip:{
   fallenCrown: {name:'떨어진 왕관',   slot:'head', def:10,mag:5,fx:'goldUp',uniq:1,price:0},
   shadowCloak: {name:'그림자 외투',   slot:'armor',def:18,spd:4,fx:'evade',uniq:1,price:0},
 },
+tmaps:{ tm3:{from:'docks:25,5',area:'oldroad',x:17,y:2,item:'saltCompass'}, tm4:{from:'crypt:25,5',area:'dunes',x:31,y:13,item:'sandBead'} },
+
 drops:{
   wreckCaptain:{item:'captainCoat',part:2,elite:1}, keeperPrime:{item:'primeSeal',part:2,elite:1}, canyonKing:{item:'kingBracer',part:2,elite:1},
   frozenSaint:{item:'saintVeil',part:2,elite:1}, firstKing:{item:'royalGreaves',part:2,elite:1}, nameless:{item:'namelessRing',part:2,elite:1},

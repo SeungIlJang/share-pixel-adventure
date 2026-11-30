@@ -327,6 +327,9 @@ areas:{
 },
 /* 보스 고유 장비 — 상점에서 팔지 않고, 팔 수도 없다(uniq). 효과는 GEAR_FX */
 equip:{
+  /* 보물 지도로 파내는 숨은 장비 */
+  mossBand:  {name:'이끼 낀 팔찌',   slot:'hands',atk:3,def:2,fx:'regen',uniq:1,price:0},
+  windCoin:  {name:'바람 새긴 동전', slot:'ring', spd:4,def:1,fx:'goldUp',uniq:1,price:0},
   /* 마물 전리품(희귀) — 상점에서 팔지 않는다. 팔 수는 있다 */
   wolfFang:    {name:'늑대 송곳니',   slot:'ring', atk:2,fx:'critUp',rare:1,price:160},
   wraithHood:  {name:'망령의 두건',   slot:'head', def:1,mag:2,fx:'mpSave',rare:1,price:200},
@@ -354,6 +357,9 @@ equip:{
   dawnCrest:  {name:'여명의 문장',   slot:'ring', atk:3,def:3,mag:3,spd:3,fx:'expUp',uniq:1,price:0},
 },
 /* 전리품 표: 적 id → 장비. done = 그 보스를 이미 잡았음을 뜻하는 진행 플래그(옛 기록 소급 지급에 쓴다) */
+/* 보물 지도: from 상자에서 조각이 나오고, area 의 (x,y) 를 파면 item 이 나온다 */
+tmaps:{ tm1:{from:'cave:7,17',area:'forest',x:1,y:17,item:'mossBand'}, tm2:{from:'temple:1,17',area:'highlands',x:1,y:16,item:'windCoin'} },
+
 drops:{
   elderRoot:{item:'elderBark',part:1,elite:1}, stormEye:{item:'stormIris',part:1,elite:1}, titan:{item:'titanHelm',part:1,elite:1}, hunger:{item:'hungerRing',part:1,elite:1},
   seal1:{item:'dawnShard',done:'sealDone_forest',part:1}, rootguard:{item:'rootGloves',done:'key_forest',part:1},
