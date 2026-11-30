@@ -572,9 +572,9 @@ events:{
       {n:'그림자 군주',t:'봉인을 되세운 자들이라… 흥미롭군. 다음엔 내가 직접 가지.',c:'#c0708a'},
       "— 모두의 픽셀모험 · 제1부 「세 봉인」 끝 —",
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
-      "플레이해 주셔서 감사합니다!  타이틀에서 「이어하기」를 누르면 제2부가 시작됩니다." ],
-      ()=>{ storyFlags.part1Clear=true; saveGame(); // 엔딩 후에도 최종 기록 유지(이어하기 가능, 2부 인계용)
-        stopBGM(); bgm.started=false; state='title'; titleSel=1; }); },
+      "플레이해 주셔서 감사합니다!  이어서 제2부가 시작됩니다." ],
+      ()=>{ storyFlags.part1Clear=true; saveGame(); // 엔딩 후에도 최종 기록 유지(2부 인계용)
+        runEvent('ev_p2_start'); saveGame(); }); }, // 첫 화면으로 나가지 않고 바로 2부로 이어진다
 },
 bossScenes:{
     seal1:{ intro:[

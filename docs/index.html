@@ -37,8 +37,8 @@ function definePart(n,c){ CONTENT.parts.push(n); for(var k in c){ if(!CONTENT[k]
   else { for(var id in c[k]) if(id in CONTENT[k]) CONTENT.clash.push(k+'.'+id+' (제'+n+'부가 덮어씀)'); Object.assign(CONTENT[k],c[k]); } } // 부끼리 이름이 겹치면 뒤의 부가 앞의 것을 덮어쓴다 — 겹침은 CONTENT.clash 에 남긴다
   if(CONTENT.clash.length&&window.console) console.warn('콘텐츠 이름 겹침: '+CONTENT.clash.join(', ')); }
 </script>
-<script src="data/part1.js?v=ac3ae697ce"></script>
-<script src="data/part2.js?v=46700472ed"></script>
+<script src="data/part1.js?v=e44c75b64e"></script>
+<script src="data/part2.js?v=296b700d1d"></script>
 <script src="data/part3.js?v=a04976da70"></script>
 <script src="data/part4.js?v=54e3b24e44"></script>
 <script src="data/part5.js?v=6c44c9886a"></script>
@@ -57,7 +57,7 @@ const W=480,H=270,TILE=30;
    tr(s)  : ① 통째로 찾기 ② 앞뒤 빈칸을 떼고 찾기 ③ 앞에서부터 가장 긴 원문 조각을 차례로 바꾸기(이어 붙인 문장용)
    T`…`   : 값 자리가 든 문장. '{}의 공격! {} {}' 꼴의 열쇠로 찾아 '{0} attacks! {1} {2}' 꼴 번역에 값을 끼운다(말 순서를 바꿀 수 있다)
    trMiss : 번역을 찾지 못한 문장(개발용 — 콘솔에서 [...trMiss] 로 본다) */
-const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=152ad7bccb',ja:'data/lang-ja.js?v=529401949a'}, LANG_KEY='pixel-adventure-lang';
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=f436fb26cb',ja:'data/lang-ja.js?v=83ab3421d4'}, LANG_KEY='pixel-adventure-lang';
 var LANGPACK=window.LANGPACK||(window.LANGPACK={});
 let LANG='ko', trDict=null, trIdx=null; const trCache=new Map(), trMiss=new Set(), HANGUL=/[가-힣]/;
 function useLang(){ const d=LANGPACK[LANG]; trCache.clear(); if(LANG==='ko'||!d){ trDict=null; trIdx=null; return; }
