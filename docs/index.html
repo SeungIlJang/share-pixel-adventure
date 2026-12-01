@@ -40,9 +40,9 @@ function definePart(n,c){ CONTENT.parts.push(n); for(var k in c){ if(!CONTENT[k]
 <script src="data/part1.js?v=e44c75b64e"></script>
 <script src="data/part2.js?v=296b700d1d"></script>
 <script src="data/part3.js?v=a04976da70"></script>
-<script src="data/part4.js?v=54e3b24e44"></script>
-<script src="data/part5.js?v=6c44c9886a"></script>
-<script src="data/part6.js?v=2d005b0daa"></script>
+<script src="data/part4.js?v=27677a0823"></script>
+<script src="data/part5.js?v=22a4242780"></script>
+<script src="data/part6.js?v=8fbe0f3ad7"></script>
 <script src="data/art.js?v=5912973d2e"></script>
 <script>
 "use strict";
@@ -57,7 +57,7 @@ const W=480,H=270,TILE=30;
    tr(s)  : ① 통째로 찾기 ② 앞뒤 빈칸을 떼고 찾기 ③ 앞에서부터 가장 긴 원문 조각을 차례로 바꾸기(이어 붙인 문장용)
    T`…`   : 값 자리가 든 문장. '{}의 공격! {} {}' 꼴의 열쇠로 찾아 '{0} attacks! {1} {2}' 꼴 번역에 값을 끼운다(말 순서를 바꿀 수 있다)
    trMiss : 번역을 찾지 못한 문장(개발용 — 콘솔에서 [...trMiss] 로 본다) */
-const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=f436fb26cb',ja:'data/lang-ja.js?v=83ab3421d4'}, LANG_KEY='pixel-adventure-lang';
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=4edd3a4051',ja:'data/lang-ja.js?v=71b6cc1f5a'}, LANG_KEY='pixel-adventure-lang';
 var LANGPACK=window.LANGPACK||(window.LANGPACK={});
 let LANG='ko', trDict=null, trIdx=null; const trCache=new Map(), trMiss=new Set(), HANGUL=/[가-힣]/;
 function useLang(){ const d=LANGPACK[LANG]; trCache.clear(); if(LANG==='ko'||!d){ trDict=null; trIdx=null; return; }
@@ -341,7 +341,7 @@ function itemDef(id){ return ITEMS[id]||EQUIP[id]; }
    장비 하나에 효과 하나: fx(아래 표의 id) 또는 무기의 el(평타·물리 기술에 속성 부여). 이름은 좁은 칸에도 들어가게 짧게 쓴다 */
 const GEAR_FX={
   thawWard:    {name:'멈춤 면역',desc:'별빛에 맞아도 멈추지 않는다'},
-  dawnUp:      {name:'여명 모으기',desc:'여명 게이지가 더 빨리 찬다'},
+  dawnUp:      {name:'여명 모으기',desc:'찬 사람이 행동하면 여명 게이지가 두 배로 찬다'},
   poisonWard:  {name:'독 면역',  desc:'독에 걸리지 않는다'},
   stunWard:    {name:'기절 면역',desc:'기절하지 않는다'},
   curseWard:   {name:'약화 면역',desc:'약화에 걸리지 않는다'},
@@ -412,15 +412,16 @@ const BENCH_CUT={ '테리':{kind:'finish',color:'#7cc4ff',line:'테리가 뛰어
   '사나':{kind:'line',color:'#7fd6d0',line:'사나의 작살이 늘어선 적을 한 줄로 꿴다!'}, '누리':{kind:'revive',color:'#d8b04a',line:'누리가 약병을 던진다! (쓰러진 동료를 일으킨다)'} };
 function benchCut(b,es,ps){ const m=bench[0], c=m&&BENCH_CUT[m.name]; if(!c) return null; const log=[T`${m.name} — 끼어들기!`, c.line], st=Math.max(atkOf(m),magOf(m));
   const hit=(e,mult)=>{ const d=dmgMag(st,mult,e.def||0); e.hp-=d; e.flash=8; popE(e,'-'+d); hitFx(e,'slash',c.color); if(e.hp<=0){ e.hp=0; e.alive=false; e_die(e); log.push(T`${e.name} 쓰러짐!`); } };
-  if(c.kind==='finish'){ const t=es.find(e=>e.hp<=e.maxhp*0.25); if(!t) return null; hit(t,2.5); }
-  else if(c.kind==='aoe'){ if(es.length<3) return null; es.forEach(e=>hit(e,1.6)); }
-  else if(c.kind==='heal'){ if(!ps.some(p=>p.hp<p.maxhp/3)) return null; ps.forEach(p=>{ const h=Math.round(magOf(m)*2.0); p.hp=Math.min(p.maxhp,p.hp+h); popP(party.indexOf(p),'+'+h); }); }
-  else if(c.kind==='interrupt'){ const t=es.find(e=>e.charged); if(!t) return null; t.charged=false; t.mi=(t.mi||0)+1; hit(t,1.5); } // 예고한 큰 공격을 건너뛰게 한다
-  else if(c.kind==='line'){ if(es.length<2) return null; es.forEach(e=>hit(e,1.8)); }
-  else if(c.kind==='revive'){ const d=party.find(p=>!p.alive); if(d){ d.alive=true; d.stun=0; d.frozen=0; d.hp=Math.round(d.maxhp*0.4); popP(party.indexOf(d),'+'+d.hp); }
-    else { const w=ps.slice().sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0]; if(w.hp>=w.maxhp*0.5) return null; const h=Math.round(magOf(m)*2.0); w.hp=Math.min(w.maxhp,w.hp+h); popP(party.indexOf(w),'+'+h); } }
-  sfx(c.kind==='heal'||c.kind==='revive'?'heal':'slash'); if(!storyFlags.cutTip){ storyFlags.cutTip=1; log.push('(끼어들기: 싸움에 나서지 않은 동료가 한 판에 한두 번 돕는다)'); }
-  b.cutN=(b.cutN||0)+1; b.cutFx={name:m.name,color:c.color,t:54}; return log; }
+  let why='', what='';
+  if(c.kind==='finish'){ const t=es.find(e=>e.hp<=e.maxhp*0.25); if(!t) return null; hit(t,2.5); why='적이 거의 쓰러졌다'; what='마무리 일격'; }
+  else if(c.kind==='aoe'){ if(es.length<3) return null; es.forEach(e=>hit(e,1.6)); why='적이 셋 이상이다'; what='적 전체 공격'; }
+  else if(c.kind==='heal'){ if(!ps.some(p=>p.hp<p.maxhp/3)) return null; ps.forEach(p=>{ const h=Math.round(magOf(m)*2.0); p.hp=Math.min(p.maxhp,p.hp+h); popP(party.indexOf(p),'+'+h); }); why='동료가 위험하다'; what='전원 회복'; }
+  else if(c.kind==='interrupt'){ const t=es.find(e=>e.charged); if(!t) return null; t.charged=false; t.mi=(t.mi||0)+1; hit(t,1.5); why='적이 큰 공격을 모은다'; what='큰 공격을 끊는다'; } // 예고한 큰 공격을 건너뛰게 한다
+  else if(c.kind==='line'){ if(es.length<2) return null; es.forEach(e=>hit(e,1.8)); why='적이 둘 이상이다'; what='적 전체를 꿴다'; }
+  else if(c.kind==='revive'){ const d=party.find(p=>!p.alive); if(d){ d.alive=true; d.stun=0; d.frozen=0; d.hp=Math.round(d.maxhp*0.4); popP(party.indexOf(d),'+'+d.hp); why='동료가 쓰러졌다'; what='쓰러진 동료를 일으킨다'; }
+    else { const w=ps.slice().sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0]; if(w.hp>=w.maxhp*0.5) return null; const h=Math.round(magOf(m)*2.0); w.hp=Math.min(w.maxhp,w.hp+h); popP(party.indexOf(w),'+'+h); why='동료가 크게 다쳤다'; what='가장 다친 동료 회복'; } }
+  sfx(c.kind==='heal'||c.kind==='revive'?'heal':'slash'); cutTip(b);
+  b.cutN=(b.cutN||0)+1; b.cutFx={name:m.name,color:c.color,why,what,t:CUT_SHOW}; return log; }
 function drawForm(){ g.textAlign='left'; g.fillStyle='#9fe8c4'; g.font='bold 13px sans-serif'; g.fillText('편성 바꾸기',14,19); const fw=g.measureText('편성 바꾸기').width;
   g.fillStyle='#b8c2d8'; g.font='10px sans-serif'; g.fillText('싸움에 나설 다섯을 고른다. 남은 한 사람은 싸움에 끼어들어 돕는다',22+fw,19,W-30-fw);
   const b=bench[0]; party.forEach((p,i)=>{ const y=28+i*32; g.fillStyle='rgba(18,22,34,.94)'; g.fillRect(8,y,W-16,29); drawHeroField(12,y,p);
@@ -587,7 +588,7 @@ function packSeen(){ const o={}; for(const id in seenMap){ const a=seenMap[id], 
 function unpackSeen(o){ const r={}; for(const id in (o||{})){ const A=AREAS[id], p=String(o[id]).split(':'); if(!A||+p[0]!==(A.rev||0)) continue; // 지도가 다시 지어졌으면 옛 기록은 버린다
     const n=A.src.length*A.src[0].length, a=new Uint8Array(n), t=p[1]||''; for(let i=0;i<n;i++){ const v=MAP64.indexOf(t[(i/6)|0]); if(v>0&&(v>>(i%6))&1) a[i]=1; } r[id]=a; } return r; }
 function cycleMap(){ mapMode=(mapMode+1)%3; sfx('sel'); try{ localStorage.setItem('pixel-adventure-map',String(mapMode)); }catch(e){} }
-function drawMiniMap(){ if(!mapBig()) return; if(cur.noMap){ g.fillStyle='rgba(8,10,20,.7)'; g.fillRect(W-118,36,114,14); g.fillStyle='#9fe8ff'; g.font='9px sans-serif'; g.fillText(cur.noMap,W-114,46,108); return; } // noMap: 지도가 보이지 않는 곳(눈보라 등) — 그 까닭을 적는다
+function drawMiniMap(){ if(!mapBig()) return; if(fogOn()){ g.fillStyle='rgba(8,10,20,.7)'; g.fillRect(W-118,36,114,14); g.fillStyle='#9fe8ff'; g.font='9px sans-serif'; g.fillText(cur.noMap,W-114,46,108); return; } // noMap: 지도가 보이지 않는 곳(눈보라 등) — 그 까닭을 적는다
   const a=seenOf(), big=mapMode===1;
   if(mapMode===2){ btn(W-40,36,36,14,'지도',cycleMap,{bg:'rgba(27,34,54,.85)',font:'9px sans-serif'}); return; }
   const sc=big?Math.max(2,Math.min(6,Math.floor(Math.min((W-30)/MAPW,(H-70)/MAPH)))):(MAPW*3<=126&&MAPH*3<=78?3:2), /* 작은 지도: 들어가면 칸당 3픽셀, 큰 지역은 2픽셀 */ w=MAPW*sc, h=MAPH*sc, x0=big?Math.round((W-w)/2):W-w-5, y0=big?Math.round(36+(H-36-h)/2):37;
@@ -1004,7 +1005,9 @@ function fieldTap(p){ const tx=Math.floor((p.x+camOX)/TILE), ty=Math.floor((p.y+
    · 숨은 강적은 그림자의 모습으로 제자리 둘레를 떠돈다
    · 녹일까 말까(CONTENT.thaws): 멈춘 것에 불씨를 써서 녹인다. 불씨는 정해진 수뿐이라 모두 녹일 수는 없다 */
 let roamers=[], roamT=0, prints=[], sledOn=false;
-function uiCold(){ return state!=='title'&&!!cur&&!!cur.cold; }
+function coldLook(){ return !!cur&&!!cur.cold&&!storyFlags.part6Clear; } // 눈과 푸른 색조: 시즌 2의 결말(첫 아침)을 본 뒤에는 걷힌다. 싸움과 들판의 규칙(cur.cold)은 그대로다
+function fogOn(){ return coldLook()&&!!cur.noMap&&!storyFlags.s2c6done; } // 눈보라(눈앞만 보인다): 바람벽의 문지기를 쓰러뜨리면 걷힌다
+function uiCold(){ return state!=='title'&&coldLook(); }
 function roamOn(){ return !!(cur&&cur.cold&&cur.enc&&storyFlags.s2Started); }
 function roamSprite(id){ const e=ENEMY_DB[id]; if(!e) return null; const own=mobArt(Object.assign({id},e)); if(own) return {rows:own.rows,pal:own.pal,px:2};
   const big=(ART.enemyPx||{})[e.art||e.pic||id]; if(big) return {rows:big.rows,pal:big.pal,px:1}; const b=ENEMYPX[e.look||id]; return b?{rows:b.rows,pal:e.palx?{...b.pal,...e.palx}:b.pal,px:2}:null; }
@@ -1032,7 +1035,7 @@ function drawRoamers(){ for(const r of roamers){ const sx=r.px-camOX, sy=r.py-ca
     g.fillStyle='rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE-4,9,3,0,0,7); g.fill(); if(!sp){ g.fillStyle='#c33'; g.fillRect(sx+9,sy+9,12,12); continue; }
     const w=sp.rows[0].length*sp.px, h=sp.rows.length*sp.px, bob=Math.round(Math.sin((gtime+r.x*9)/9)); drawPixSprite(sp.rows,sp.pal,Math.round(sx+(TILE-w)/2),Math.round(sy+TILE-4-h+bob),sp.px); } }
 function drawSled(){ if(!(sledOn&&cur.sled)) return; const x=player.px-camOX, y=player.py-camOY; g.fillStyle='#6a4a2a'; g.fillRect(x+2,y+TILE-7,TILE-4,4); g.fillStyle='#c8d8e8'; g.fillRect(x,y+TILE-3,TILE,2); g.fillRect(x-1,y+TILE-6,2,4); }
-function drawBreath(){ if(!cur.cold) return; const t=gtime%170; if(t>44) return; const x=player.px-camOX+TILE/2+(player.dir==='left'?-8:player.dir==='right'?8:0), y=player.py-camOY+8-t*0.25;
+function drawBreath(){ if(!coldLook()) return; const t=gtime%170; if(t>44) return; const x=player.px-camOX+TILE/2+(player.dir==='left'?-8:player.dir==='right'?8:0), y=player.py-camOY+8-t*0.25;
   g.globalAlpha=0.5*(1-t/44); g.fillStyle='#fff'; g.beginPath(); g.arc(x,y,2+t*0.08,0,7); g.fill(); g.globalAlpha=1; }
 /* 녹일까 말까 — CONTENT.thaws[id]={area,x,y,name,look:[살펴본 글],after:[녹인 뒤의 글],reward:{gold,items},note:장부에 적히는 한 줄}. storyFlags: thaw_id=녹임, embers=남은 불씨 */
 const THAWS=CONTENT.thaws||{}, EMBER_START=2;
@@ -1069,7 +1072,7 @@ function updateField(){ if(msg) return;
   if(player.moving){ const tx=player.x*TILE,ty=player.y*TILE,sp=(player.slide||(sledOn&&cur.sled))?5:2.5;
     if(player.px<tx) player.px=Math.min(player.px+sp,tx); else if(player.px>tx) player.px=Math.max(player.px-sp,tx);
     if(player.py<ty) player.py=Math.min(player.py+sp,ty); else if(player.py>ty) player.py=Math.max(player.py-sp,ty);
-    if(player.px===tx&&player.py===ty){ player.moving=false; player.steps++; if(cur.cold&&cur.theme==='ash'&&!(sledOn&&cur.sled)){ prints.push([player.x,player.y,gtime]); if(prints.length>36) prints.shift(); } onStep(); } } }
+    if(player.px===tx&&player.py===ty){ player.moving=false; player.steps++; if(coldLook()&&cur.theme==='ash'&&!(sledOn&&cur.sled)){ prints.push([player.x,player.y,gtime]); if(prints.length>36) prints.shift(); } onStep(); } } }
 /* 제단의 동료 대화: CONTENT.talks[id]={ch(장), when(이 플래그가 선 뒤부터), title, lines:[[이름,대사]…] 또는 그것을 돌려주는 함수}.
    제단에서 아직 나누지 않은 것 중 가장 최근 장의 것을 권한다. 「다음에」를 고르면 이번에 켜 둔 동안은 다시 묻지 않는다 */
 const TALKS=CONTENT.talks||{}, TALK_COL={'테리':'#7cc4ff','카엘':'#c79bff','미아':'#9fe8c4','코르':'#f0c27a'}; let talkSkip={};
@@ -1111,7 +1114,7 @@ function onStep(){ markSeen(); player.slide=false; const safe=safeSteps>0; if(sa
     for(let i=0;i<n;i++) es.push(e.pool[rnd(e.pool.length)]); encPending=es; encAlert=20; encX=player.x; encY=player.y; sfx('sel'); flash=5; } } // 조우! '!' 표시 후 전투
   else if(t==='5'){ const k=cur.id+':'+player.x+','+player.y; if(!chests[k]){ chests[k]=1; const lt=(cur.loot&&cur.loot[player.x+','+player.y])||{gold:25,item:'potion'};
       if(lt.gold) gold+=lt.gold; if(lt.item) inventory[lt.item]=(inventory[lt.item]||0)+1; MAP[player.y][player.x]='0'; sfx('coin');
-      showMsg((cur.cold?['불씨를 대자 상자를 덮은 얼음이 녹아내렸다.']:[]).concat([T`보물상자! ${[lt.gold?('◆'+lt.gold):'', lt.item?itemDef(lt.item).name:''].filter(Boolean).join(' 와(과) ')} 을(를) 얻었다.`]).concat(tmapGain(k))); } } }
+      showMsg((coldLook()?['불씨를 대자 상자를 덮은 얼음이 녹아내렸다.']:[]).concat([T`보물상자! ${[lt.gold?('◆'+lt.gold):'', lt.item?itemDef(lt.item).name:''].filter(Boolean).join(' 와(과) ')} 을(를) 얻었다.`]).concat(tmapGain(k))); } } }
 /* 타일 그림: 지역에 tiles:'묶음 이름' 이 적혀 있으면 단색 네모 대신 그림 타일을 깐다. 한 번 그려 둔 것을 다시 쓴다 */
 const tileCache={};
 function tileImg(set,key){ const k=set+'.'+key; if(k in tileCache) return tileCache[k]; let rows=null, pal=null;
@@ -1142,18 +1145,19 @@ function lanterns(){ const v=storyFlags['lan_'+cur.id]; return v?v.split(';').ma
 function lanternHere(){ return lanterns().some(v=>v[0]===player.x&&v[1]===player.y); }
 function toggleLantern(){ const l=lanterns(), i=l.findIndex(v=>v[0]===player.x&&v[1]===player.y); if(i>=0) l.splice(i,1); else if(l.length<LANTERN_MAX) l.push([player.x,player.y]); else { sfx('sel'); return; }
   storyFlags['lan_'+cur.id]=l.map(v=>v.join(',')).join(';'); sfx('coin'); }
-function drawLanterns(){ if(!cur.noMap) return; const pu=Math.sin(gtime/9)>0?1:0;
+function drawLanterns(){ if(!fogOn()) return; const pu=Math.sin(gtime/9)>0?1:0;
   for(const [x,y] of lanterns()){ const sx=x*TILE-camOX, sy=y*TILE-camOY; g.fillStyle='rgba(255,200,90,.22)'; g.fillRect(sx+4-pu,sy+2-pu,22+pu*2,22+pu*2);
     g.fillStyle='#5a4630'; g.fillRect(sx+14,sy+14,2,12); g.fillRect(sx+10,sy+25,10,2); g.fillStyle='#3a2c1c'; g.fillRect(sx+10,sy+6,10,10); g.fillStyle='#ffd54a'; g.fillRect(sx+12,sy+8,6,6); g.fillStyle='#fff3b8'; g.fillRect(sx+14,sy+8+pu,2,4); } }
 let fogC=null;
-function drawWeather(){ if(!cur.cold) return; // 시즌 2의 땅: 차가운 푸른 색조와 눈. 눈보라 지역(noMap)은 눈앞만 보인다 — 등불 둘레도 보인다
+function drawWeather(){ if(!coldLook()) return; // 시즌 2의 땅: 차가운 푸른 색조와 눈. 눈보라 지역(noMap)은 눈앞만 보인다 — 등불 둘레도 보인다
   g.fillStyle='rgba(70,125,205,.11)'; g.fillRect(0,0,W,H);
-  if(cur.noMap){ if(!fogC){ fogC=document.createElement('canvas'); fogC.width=W; fogC.height=H; } const f=fogC.getContext('2d');
+  if(fogOn()){ if(!fogC){ fogC=document.createElement('canvas'); fogC.width=W; fogC.height=H; } const f=fogC.getContext('2d');
     f.globalCompositeOperation='source-over'; f.clearRect(0,0,W,H); f.fillStyle='rgba(208,226,240,.93)'; f.fillRect(0,0,W,H); f.globalCompositeOperation='destination-out';
     const hole=(x,y,r)=>{ for(const [k,a] of [[1,.4],[.8,.55],[.6,1]]){ f.fillStyle='rgba(0,0,0,'+a+')'; f.beginPath(); f.arc(x,y,r*k,0,7); f.fill(); } }; // 계단식(픽셀 그림답게 번지지 않게)
     hole(player.px-camOX+TILE/2,player.py-camOY+TILE/2,84); for(const [x,y] of lanterns()) hole(x*TILE-camOX+TILE/2,y*TILE-camOY+TILE/2,58);
     g.drawImage(fogC,0,0); }
-  const n=cur.noMap?70:24, wind=cur.noMap?2.4:0.25; g.fillStyle='rgba(255,255,255,.8)';
+  if(cur.indoor) return; // 건물 안에는 눈이 내리지 않는다(푸른 색조만)
+  const fg=fogOn(), n=fg?70:24, wind=fg?2.4:0.25; g.fillStyle='rgba(255,255,255,.8)';
   for(let i=0;i<n;i++){ const x=((i*89+gtime*wind*(1+(i%3)*0.3)+Math.sin((gtime+i*30)/40)*8)%(W+10)+W+10)%(W+10)-5, y=(i*53+gtime*(0.5+(i%4)*0.2))%H, z=i%5===0?2:1; g.fillRect(Math.round(x),Math.round(y),z,z); } }
 function drawTile(sx,sy,x,y,t,hh){ const set=cur.tiles, v=hh<3?'1':'2', fl=tileImg(set,'floor'+v); if(!fl) return false; g.drawImage(fl,sx,sy);
   if(t==='1'){ const w=tileImg(set,'wall'+v); if(w) g.drawImage(w,sx,sy); }
@@ -1196,7 +1200,7 @@ function drawField(){ const pal=cur.pal; g.fillStyle=pal.bg; g.fillRect(0,0,W,H)
     if(t==='9'){ g.fillStyle='#7a7a9a'; for(let k=0;k<4;k++) g.fillRect(sx+4+k*6,sy+3,3,TILE-6); g.fillStyle='#4a4a66'; g.fillRect(sx+2,sy+2,TILE-4,3); g.fillRect(sx+2,sy+TILE-6,TILE-4,3); }
     }
     if(t==='i'||t==='s') drawIceTile(sx,sy,x,y,t);
-    if(t==='5'&&cur.cold){ g.fillStyle='rgba(170,225,255,.42)'; g.fillRect(sx+3,sy+4,TILE-6,TILE-7); g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(sx+6,sy+7,5,2); g.fillRect(sx+6,sy+9,2,4); } // 얼어붙은 보물상자
+    if(t==='5'&&coldLook()){ g.fillStyle='rgba(170,225,255,.42)'; g.fillRect(sx+3,sy+4,TILE-6,TILE-7); g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(sx+6,sy+7,5,2); g.fillRect(sx+6,sy+9,2,4); } // 얼어붙은 보물상자
     if(t==='2'&&cur.enc&&(DEBUG_ENCOUNTER||devOn('encMark'))){ const pul=0.55+0.35*Math.sin((gtime+(x*5+y*9)*6)/16); // 적 조우 지역 표식(붉은 점 + 흰 테두리) — 출시판에서는 숨기고, 개발자 모드의 「조우 칸 표시」를 켰을 때만 보인다
       g.fillStyle='#ff3b30'; g.beginPath(); g.arc(sx+TILE-7,sy+7,2.7,0,7); g.fill();
       g.globalAlpha=pul; g.strokeStyle='#ffffff'; g.lineWidth=1.3; g.stroke(); g.globalAlpha=1; g.lineWidth=1; } }
@@ -1245,7 +1249,7 @@ function drawField(){ const pal=cur.pal; g.fillStyle=pal.bg; g.fillRect(0,0,W,H)
   btn(W-54,2,50,16,'≡ 메뉴',()=>{state='menu';menuMode='party';menuSel=0;},{bg:'rgba(27,34,54,.9)',font:'10px sans-serif'});
   if(state==='field'&&!msg) drawMiniMap();
   if(state==='field'&&!msg&&cur.sled) btn(W-122,H-24,116,18,sledOn?'썰매에서 내리기':'썰매 타기',()=>{ sledOn=!sledOn; sfx('sel'); },{bg:'rgba(40,52,70,.92)',fg:'#cfe8ff',font:'10px sans-serif'}); // 얼음 바다: 썰매
-  if(state==='field'&&!msg&&cur.noMap){ const n=lanterns().length, here=lanternHere(); btn(W-118,52,114,16,here?'등불 거두기':T`등불 세우기 (${n}/${LANTERN_MAX})`,toggleLantern,{bg:'rgba(58,44,28,.92)',fg:(here||n<LANTERN_MAX)?'#ffd54a':'#8a7a5a',font:'10px sans-serif'}); }
+  if(state==='field'&&!msg&&fogOn()){ const n=lanterns().length, here=lanternHere(); btn(W-118,52,114,16,here?'등불 거두기':T`등불 세우기 (${n}/${LANTERN_MAX})`,toggleLantern,{bg:'rgba(58,44,28,.92)',fg:(here||n<LANTERN_MAX)?'#ffd54a':'#8a7a5a',font:'10px sans-serif'}); }
   if(joy.active){ const R=28,dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy)||1,k=d>R?R/d:1,kx=joy.ox+dx*k,ky=joy.oy+dy*k;
     g.fillStyle='rgba(159,232,196,.14)'; g.beginPath(); g.arc(joy.ox,joy.oy,R,0,7); g.fill();
     g.strokeStyle='rgba(159,232,196,.55)'; g.lineWidth=2; g.beginPath(); g.arc(joy.ox,joy.oy,R,0,7); g.stroke();
@@ -1739,7 +1743,7 @@ const CMDS=['공격','스킬','아이템','방어','도망'];
 function startBattle(ids,boss,opts){ fights++; artFx.length=0; party.forEach(p=>{ p.lvFrom=0; }); opts=opts||{}; battle={enemies:ids.map(id=>{ const e=spawn(id,opts.scale); if(devOn('oneHit')&&!opts.onLose) e.hp=e.maxhp=1; /* 개발자 모드: 적 체력 1(지게 되어 있는 싸움은 그대로 둔다) */ return e; }),isBoss:boss,sealBoss:!!opts.sealBoss,onWin:opts.onWin||null,onLose:opts.onLose||null,loseMsg:opts.loseMsg||'',noPenalty:!!opts.noPenalty,phase:'intro',
   log:[(boss?(opts.sealBoss?'봉인 수호물':'강적'):'마물')+'이(가) 나타났다!'],
   actions:[],queue:[],inputIdx:0,cmd:0,sub:0,menu:'cmd',targetIdx:0,timer:40,pending:null,note:'',noteT:0,poisonDone:false,auto:0,result:null,round:0};
-  battle.dawn=(cur&&cur.cold&&storyFlags.s2Started&&!opts.onLose)?0:null; battle.enemies.forEach(e=>{ storyFlags['m_'+e.id]=1; }); // 도감: 만난 마물
+  battle.dawn=(cur&&cur.cold&&storyFlags.s2Started&&!opts.onLose)?Math.min(100,storyFlags.dawnG||0):null; // 여명 게이지는 싸움과 싸움 사이에 이어진다 battle.enemies.forEach(e=>{ storyFlags['m_'+e.id]=1; }); // 도감: 만난 마물
   if(opts.scale&&!boss&&Math.random()<RARE_RATE){ const e=battle.enemies[rnd(battle.enemies.length)]; // 빛나는 개체: 튼튼하고 보상이 크며 전리품을 잘 준다
     e.rareV=true; e.name='빛나는 '+e.name; e.hp=e.maxhp=Math.round(e.hp*1.8); e.atk=Math.round(e.atk*1.2); e.mag=Math.round(e.mag*1.2); e.exp*=3; e.gold=(e.gold||0)*3; battle.log=['빛나는 마물이 나타났다!','쓰러뜨리면 전리품을 얻기 쉽다']; setTimeout(()=>sfx('orb'),200); }
   party.forEach(p=>{p.guard=false; p.poison=0; p.stun=0; p.stunUsed=false; p.weakT=0; p.veil=0; p.taunt=0; p.atkUp=0; p.endured=false; p.focus=0; p.regenT=0; p.evadeT=0; p.stance=0; p.frozen=0; p.slowT=0;}); joy.active=false; joyDir=null; state='battle'; sfx('sel'); playBGM(boss?'boss':(cur&&cur.cold?'s2battle':'battle')); }
@@ -1974,6 +1978,7 @@ function updateBattle(){ const b=battle;
   if(b.noteT>0) b.noteT--;
   if(b.timer>0){ b.timer--; if(b.timer===0&&b.phase==='intro'){ b.phase='input'; setCmdDefault(); b.autoT=12; } return; }
   if(b.phase==='input'){
+    if(autoBattle&&b.dawn!=null&&b.dawn>=100&&(b.isBoss||party.some(p=>p.alive&&p.frozen>0))){ dawnBurst(); return; } // 자동 전투: 아껴 두었다가 강적전이나 동료가 멈췄을 때만 터뜨린다
     while(b.inputIdx<party.length&&!canAct(party[b.inputIdx])) b.inputIdx++;
     if(b.inputIdx>=party.length){ enemyPlan(); return; }
     const p=party[b.inputIdx];
@@ -1996,22 +2001,16 @@ function updateBattle(){ const b=battle;
   else if(b.phase==='done'){ if(consume('confirm')||consume('cancel')) endBattle(); } }
 /* 끼어들기: 싸움에 나서지 않은 동료(CONTENT.cutins — from 플래그가 선 뒤부터)가 턴 끝에 조건이 맞으면 끼어들어 돕는다. 길 전투 1번, 강적 2번.
    kind 'heal' = 아군 누군가 체력 1/3 아래일 때 전원 회복 · 'strike' = 적이 둘 이상이면 전체, 혼자 남은 적은 체력 절반 아래일 때 강하게 */
-function cutIns(){ const c=CONTENT.cutins||{}; return Object.keys(c).map(k=>c[k]).filter(x=>storyFlags[x.from]); }
-function tryCutIn(b){ if(b.onLose||(b.cutN||0)>=(b.isBoss?2:1)) return null; const es=aliveEnemies(), ps=livingParty(); if(!es.length||!ps.length) return null;
-  if(bench.length) return benchCut(b,es,ps); // 여섯이 모이면 손님 대신 대기 동료가 끼어든다
-  for(const c of cutIns()){ const log=[T`${c.name} — 끼어들기!`, c.line];
-    if(c.kind==='heal'){ if(!ps.some(p=>p.hp<p.maxhp/3)) continue;
-      ps.forEach(p=>{ const h=Math.round(p.maxhp*c.pow); p.hp=Math.min(p.maxhp,p.hp+h); popP(party.indexOf(p),'+'+h); }); sfx('heal'); }
-    else if(c.kind==='strike'){ const many=es.length>=2; if((!many&&es[0].hp>es[0].maxhp/2)||(!b.isBoss&&b.round<2)) continue;
-      const st=Math.round(ps.reduce((a,p)=>a+Math.max(atkOf(p),magOf(p)),0)/ps.length);
-      es.forEach(e=>{ const d=dmgMag(st,many?c.aoe:c.single,e.def||0); e.hp-=d; e.flash=8; popE(e,'-'+d); hitFx(e,'slash',c.color); if(e.hp<=0){ e.hp=0; e.alive=false; e_die(e); log.push(T`${e.name} 쓰러짐!`); } }); sfx('dark'); }
-    else continue;
-    if(!storyFlags.cutTip){ storyFlags.cutTip=1; log.push('(끼어들기: 싸움에 나서지 않은 동료가 한 판에 한두 번 돕는다)'); }
-    b.cutN=(b.cutN||0)+1; b.cutFx={name:c.name,color:c.color,t:54}; return log; }
-  return null; }
-function drawCutIn(b){ const c=b.cutFx; if(!c||c.t<=0) return; c.t--; const k=Math.min(1,(54-c.t)/8), x=Math.round(W*(1-k)); // 오른쪽에서 밀려 들어오는 띠
-  g.fillStyle='rgba(6,8,16,.86)'; g.fillRect(x,50,W,26); g.fillStyle=c.color; g.fillRect(x,50,W,2); g.fillRect(x,74,W,2); g.fillRect(x+10,56,4,14);
-  g.font='bold 14px sans-serif'; g.textAlign='left'; g.fillText(T`${c.name} — 끼어들기!`,x+22,68); }
+/* 끼어들기는 여섯이 모인 뒤에만: 싸움에 나서지 않은 한 사람(bench)이 한 판에 한두 번 돕는다 */
+function tryCutIn(b){ if(!bench.length||b.onLose||(b.cutN||0)>=(b.isBoss?2:1)) return null; const es=aliveEnemies(), ps=livingParty(); if(!es.length||!ps.length) return null; return benchCut(b,es,ps); }
+/* 끼어들기를 알리는 띠: 첫 줄에 누가 도우러 왔는지, 둘째 줄에 왜 나섰고 무엇을 했는지 적는다(예: 「동료가 위험하다 → 전원 회복」) */
+const CUT_SHOW=96;
+function cutTip(b){ if(storyFlags.cutTip) return; storyFlags.cutTip=1; b.note='도움 — 싸움에 나서지 않은 동료가 한 판에 한두 번 스스로 돕는다. 명령하지 않아도 된다'; b.noteT=300; }
+function cutHelpers(){ return bench.length?[bench[0].name]:[]; }
+function drawCutIn(b){ const c=b.cutFx; if(!c||c.t<=0) return; c.t--; const k=Math.min(1,(CUT_SHOW-c.t)/8), x=Math.round(W*(1-k)); // 오른쪽에서 밀려 들어오는 띠
+  g.fillStyle='rgba(6,8,16,.9)'; g.fillRect(x,46,W,44); g.fillStyle=c.color; g.fillRect(x,46,W,2); g.fillRect(x,88,W,2); g.fillRect(x+10,52,4,32);
+  g.textAlign='left'; g.font='bold 14px sans-serif'; g.fillText(T`${c.name} — 도우러 끼어든다!`,x+22,64);
+  if(c.what){ g.font='bold 11px sans-serif'; g.fillStyle='#e8eef7'; const a=tr(c.why), aw=g.measureText(a).width; g.fillText(a,x+22,81); g.fillStyle='#ffd54a'; g.fillText('→ '+tr(c.what),x+22+aw+8,81); } }
 function stepResolve(){ const b=battle; hitLag=0;
   { const rl=riseUndying(b); if(rl){ b.log=rl; b.note=rl[0]; b.noteT=170; b.auto=48; sfx('dark'); return; } } // 시즌 2: 죽지 않는 적
   if(!aliveEnemies().length){ winBattle(); return; }
@@ -2021,7 +2020,7 @@ function stepResolve(){ const b=battle; hitLag=0;
       aliveEnemies().forEach(e=>{ if(e.poison>0){ const d=Math.max(1,Math.round(e.maxhp*0.06)); e.hp-=d; e.poison--; e.flash=8; popE(e,'-'+d); pm.push(T`${e.name} 독 ${d}`); if(e.hp<=0){e.alive=false; pm.push(T`${e.name} 쓰러짐!`);} } });
       livingParty().forEach(p=>{ if(p.poison>0){ const d=Math.max(1,Math.round(p.maxhp*0.05)); p.hp-=d; p.poison--; p.hitFlash=10; const q=partyPos(party.indexOf(p)); pop(q.x,q.y,'-'+d,'#8fdc6e'); pm.push(T`${p.name} 독 ${d}`); if(p.hp<=0){p.hp=0;p.alive=false; pm.push(T`${p.name} 쓰러졌다...`);} } });
       if(pm.length){ b.log=pm; b.auto=28; return; } }
-    if(!b.cutDone){ b.cutDone=true; const cl=tryCutIn(b); if(cl){ b.log=cl; b.auto=46; return; } }
+    if(!b.cutDone){ b.cutDone=true; const cl=tryCutIn(b); if(cl){ b.log=cl; b.auto=CUT_SHOW-8; return; } }
     b.poisonDone=false; b.cutDone=false; party.forEach(p=>{ p.guard=false; if(p.alive&&p.regenT>0) p.hp=Math.min(p.maxhp,p.hp+Math.max(1,Math.round(p.maxhp*0.08))); for(const k of ['weakT','veil','taunt','atkUp','regenT','evadeT','stance']) if(p[k]>0) p[k]--; if(p.stunUsed){ p.stun=0; p.stunUsed=false; }
       if(p.alive&&(gear(p,'regen')||gear(p,'dawn'))) p.hp=Math.min(p.maxhp,p.hp+Math.max(1,Math.round(p.maxhp*0.04)));
       if(p.alive&&(gear(p,'mpRegen')||gear(p,'dawn'))) p.mp=Math.min(p.maxmp,p.mp+Math.max(1,Math.round(p.maxmp*0.03)));
@@ -2029,7 +2028,7 @@ function stepResolve(){ const b=battle; hitLag=0;
     b.enemies.forEach(e=>{ for(const k of ['weakT','sapT','mark','slowT']) if(e[k]>0) e[k]--; }); party.forEach(p=>{ if(p.frozen>0) p.frozen--; if(p.slowT>0) p.slowT--; });
     b.phase='input'; b.inputIdx=0; while(b.inputIdx<party.length&&!canAct(party[b.inputIdx])) b.inputIdx++; b.log=[]; setCmdDefault(); b.autoT=12; return; }
   const a=b.queue.shift(); b.log=[];
-  { const u=a.enemy==null?party[a.actor]:null; if(u&&u.alive&&u.frozen>0){ b.log.push(T`${u.name} — 얼어붙어 움직이지 못한다!`); b.auto=28; return; } if(u&&u.alive) dawnAdd(b,gear(u,'dawnUp')?18:12); }
+  { const u=a.enemy==null?party[a.actor]:null; if(u&&u.alive&&u.frozen>0){ b.log.push(T`${u.name} — 얼어붙어 움직이지 못한다!`); b.auto=28; return; } /* 여명: 한 턴에 일행 전체가 2쯤 모은다(사람 수와 상관없이) — 길 전투 열두 판 남짓에 가득 */ if(u&&u.alive) dawnAdd(b,(gear(u,'dawnUp')?2:1)*2/Math.max(1,party.length)); }
   { const u=a.enemy!=null?b.enemies[a.enemy]:party[a.actor]; if(u&&u.alive&&u.stun){ u.stun=0; u.stunUsed=false; b.log.push(T`${u.name} — 기절해서 움직이지 못한다!`); b.auto=28; return; } }
   if(a.type==='guard'){ const p=party[a.actor]; if(p.alive){ p.guard=true; b.log.push(T`${p.name} 방어 태세!`); } }
   else if(a.type==='flee'){ if(!b.isBoss&&Math.random()<0.6){ b.log.push('도망쳤다!'); b.result='flee'; b.phase='done'; return; } else b.log.push('도망칠 수 없었다!'); }
@@ -2121,7 +2120,7 @@ function nextLearn(p){ return learnList(p).filter(e=>e.lv>p.lv&&(e.trait?TRAITS[
 const GROW={'검사':{hp:7,mp:2,atk:2,def:2,mag:1,spd:1},'궁수':{hp:6,mp:2,atk:2,def:1,mag:1,spd:2},'주술사':{hp:6,mp:3,atk:1,def:1,mag:2,spd:1},'치유사':{hp:6,mp:3,atk:1,def:1,mag:2,spd:1},'창술사':{hp:7,mp:2,atk:2,def:1,mag:1,spd:2},'연금술사':{hp:6,mp:3,atk:1,def:1,mag:2,spd:2}};
 function levelUp(p){ const gr=growOf(p); p.lv++; p.expNext=expNeed(p.lv); p.maxhp+=gr.hp+rnd(4); p.maxmp+=gr.mp+rnd(3); p.atk+=gr.atk; p.def+=gr.def; p.mag+=gr.mag; p.spd+=gr.spd; p.hp=p.maxhp; p.mp=p.maxmp; return learnSkills(p); }
 function loseBattle(){ battle.log=[battle.loseMsg||'전멸했다...']; battle.phase='done'; battle.result='lose'; }
-function endBattle(){ const b=battle, r=b.result; party.forEach(p=>p.poison=0); safeSteps=ENC_SAFE_STEPS;
+function endBattle(){ const b=battle, r=b.result; party.forEach(p=>p.poison=0); safeSteps=ENC_SAFE_STEPS; if(b.dawn!=null) storyFlags.dawnG=b.dawn;
   if(r==='lose'&&b.onLose){ const ol=b.onLose; party.forEach(p=>{p.alive=true;p.hp=Math.max(1,Math.round(p.maxhp*0.5));p.mp=Math.round(p.maxmp*0.5);}); // 스토리상 패배: 리스폰 대신 이벤트 진행
     playBGM(cur.bgm||'field'); state='field'; battle=null; runEvent(ol); return; }
   if(r==='lose'){ party.forEach(p=>{p.alive=true;p.hp=Math.max(1,Math.round(p.maxhp*0.5));p.mp=Math.round(p.maxmp*0.5);});
@@ -2150,10 +2149,10 @@ function drawBattle(){ const b=battle;
     g.fillStyle=b.isBoss?'#2a2030':'#3b5a3a'; g.fillRect(0,100,W,170);
     g.fillStyle=b.isBoss?'#191322':'#19271f'; for(let t=0;t<=W/40;t++){ const tx=t*40; g.beginPath(); g.moveTo(tx-4,102); g.lineTo(tx+8,72); g.lineTo(tx+20,102); g.closePath(); g.fill(); } } }
   g.fillStyle='rgba(0,0,0,.14)'; g.fillRect(0,176,W,94);
-  if(cur&&cur.cold){ g.fillStyle='rgba(70,130,215,.26)'; g.fillRect(0,0,W,H);
-    for(let k=0;k<3;k++){ g.fillStyle=['rgba(120,255,200,.10)','rgba(140,200,255,.10)','rgba(200,160,255,.08)'][k]; for(let x=0;x<W;x+=6){ const y=24+k*9+Math.sin((x+gtime*(0.6+k*0.25))/(38+k*9))*7; g.fillRect(x,Math.round(y),6,10+k*2); } } // 오로라
+  if(coldLook()){ g.fillStyle='rgba(70,130,215,.26)'; g.fillRect(0,0,W,H);
+    for(let k=0;k<(cur.indoor?0:3);k++){ g.fillStyle=['rgba(120,255,200,.10)','rgba(140,200,255,.10)','rgba(200,160,255,.08)'][k]; for(let x=0;x<W;x+=6){ const y=24+k*9+Math.sin((x+gtime*(0.6+k*0.25))/(38+k*9))*7; g.fillRect(x,Math.round(y),6,10+k*2); } } // 오로라
  g.fillStyle='rgba(225,244,255,.16)'; g.fillRect(0,100,W,4); // 시즌 2: 얼어붙은 땅의 싸움터 — 푸른 색조, 얼음 띠, 눈
-    g.fillStyle='rgba(255,255,255,.75)'; for(let i=0;i<22;i++){ const x=((i*89+gtime*0.3+Math.sin((gtime+i*30)/40)*8)%W+W)%W, y=(i*53+gtime*(0.5+(i%4)*0.2))%176; g.fillRect(Math.round(x),Math.round(y),i%5===0?2:1,i%5===0?2:1); } }
+    g.fillStyle='rgba(255,255,255,.75)'; for(let i=0;i<(cur.indoor?0:22);i++){ const x=((i*89+gtime*0.3+Math.sin((gtime+i*30)/40)*8)%W+W)%W, y=(i*53+gtime*(0.5+(i%4)*0.2))%176; g.fillRect(Math.round(x),Math.round(y),i%5===0?2:1,i%5===0?2:1); } }
   g.save(); if(shakeT>0) g.translate(rnd(5)-2,rnd(5)-2);
   if(flash>0){ g.fillStyle='rgba(255,80,80,.18)'; g.fillRect(0,0,W,H); }
   const tappable=(b.phase==='resolve'||b.phase==='done'||b.phase==='intro');
@@ -2211,22 +2210,26 @@ function skillDesc(s){ if(s.desc) return s.desc; const tg={enemy:'단일',allEne
    추운 땅의 전투에서만(battle.dawn 이 숫자일 때) 켜진다.
    · 멈춤: 별빛에 맞은 아군은 두 턴 동안 움직이지 못한다(마지막으로 움직일 수 있는 한 사람은 멈추지 않는다)  · 굼뜸: 세 턴 동안 가장 늦게 움직인다
    · 여명 게이지: 아군이 행동할 때마다 찬다. 가득 차면 「여명 터뜨리기」 — 턴을 쓰지 않고 멈춤·굼뜸을 풀고 적 전체를 벤다
-   · 죽지 않는 적(undying): 쓰러져도 한 번 다시 일어선다. 게이지가 30 넘게 차 있으면 쓰러질 때 저절로 태워 보낸다 */
+   · 죽지 않는 적(undying): 쓰러져도 한 번 다시 일어선다. 여명을 터뜨려 쓰러뜨린 것은 일어서지 못한다 */
 function dawnAdd(b,n){ if(!b||b.dawn==null) return; const was=b.dawn; b.dawn=Math.min(100,b.dawn+n);
-  if(was<100&&b.dawn>=100){ sfx('orb'); if(!storyFlags.dawnTip){ storyFlags.dawnTip=1; b.note='여명 게이지가 찼다 — 「여명 터뜨리기」를 누르면 멈춘 동료가 녹고 적 전체를 벤다'; b.noteT=220; } } }
+  if(was<100&&b.dawn>=100){ sfx('orb'); if(!storyFlags.dawnTip){ storyFlags.dawnTip=1; b.note='여명이 가득 찼다 — 「여명 터뜨리기」: 멈춘 동료가 녹고 적 전체에 아주 큰 피해. 아주 느리게 차니 아껴 쓰자(다음 싸움까지 남는다)'; b.noteT=220; } } }
 function freezeAlly(p){ if(gear(p,'thawWard')||gear(p,'allWard')) return false; const free=livingParty().filter(q=>!(q.frozen>0)&&!q.stun); if(free.length<2||!free.includes(p)) return false;
-  p.frozen=2; dawnAdd(battle,15); if(!storyFlags.freezeTip){ storyFlags.freezeTip=1; battle.note='멈춤 — 얼어붙은 동료는 두 턴 동안 움직이지 못한다. 여명을 터뜨리면 바로 녹는다'; battle.noteT=220; } return true; }
+  p.frozen=2; dawnAdd(battle,2); if(!storyFlags.freezeTip){ storyFlags.freezeTip=1; battle.note='멈춤 — 얼어붙은 동료는 두 턴 동안 움직이지 못한다. 여명을 터뜨리면 바로 녹는다'; battle.noteT=220; } return true; }
 function dawnBurst(){ const b=battle; if(!b||b.dawn==null||b.dawn<100||b.phase!=='input') return; b.dawn=0; sfx('heal'); flash=10; shakeHit(14);
   const ps=livingParty(), st=Math.round(ps.reduce((s,p)=>s+Math.max(atkOf(p),magOf(p)),0)/Math.max(1,ps.length)); party.forEach(p=>{ p.frozen=0; p.slowT=0; });
-  aliveEnemies().forEach(e=>{ const d=dmgMag(st,3.0,e.def||0); e.hp-=d; e.flash=10; popE(e,'-'+d); hitFx(e,'boom','#ffd54a'); if(e.hp<=0){ e.hp=0; e.alive=false; e.rose=true; e_die(e); } }); // 여명에 쓰러진 것은 다시 일어서지 못한다
+  aliveEnemies().forEach(e=>{ const d=Math.round(e.maxhp*(e.boss?0.18:0.60))+dmgMag(st,3.0,e.def||0); e.hp-=d; // 드물게 쓰는 특수 기술 — 길의 마물은 거의 쓸어 내고, 강적은 체력의 2할 가까이 깎는다
+    e.flash=10; popE(e,'-'+d); hitFx(e,'boom','#ffd54a'); if(e.hp<=0){ e.hp=0; e.alive=false; e.rose=true; e_die(e); } }); // 여명에 쓰러진 것은 다시 일어서지 못한다
   b.note='여명이 터진다! 얼음이 녹고, 빛이 적을 벤다'; b.noteT=130; b.actions=b.actions.filter(a=>a.enemy!=null);
   if(!aliveEnemies().length){ b.phase='resolve'; b.queue=[]; b.auto=34; return; }
   b.inputIdx=0; while(b.inputIdx<party.length&&!canAct(party[b.inputIdx])) b.inputIdx++; b.menu='cmd'; b.pending=null; setCmdDefault(); }
 function riseUndying(b){ const rl=[]; b.enemies.forEach(e=>{ if(e.alive||!e.undying||e.rose) return; e.rose=true;
-    if(b.dawn!=null&&b.dawn>=30){ b.dawn-=30; rl.push(T`여명의 빛이 ${e.name}을(를) 태웠다 — 다시 일어서지 못한다 (여명 -30)`); }
-    else { e.alive=true; e.hp=Math.max(1,Math.round(e.maxhp*0.3)); e.flash=12; rl.push(storyFlags.riseTip?T`${e.name}이(가) 다시 일어섰다!`:T`${e.name}이(가) 다시 일어섰다! 멈춘 것은 한 번 되살아난다 — 여명 게이지가 30 넘게 차 있으면 저절로 태워 보낸다`); storyFlags.riseTip=1; } });
+    { e.alive=true; e.hp=Math.max(1,Math.round(e.maxhp*0.3)); e.flash=12; rl.push(storyFlags.riseTip?T`${e.name}이(가) 다시 일어섰다!`:T`${e.name}이(가) 다시 일어섰다! 멈춘 것은 한 번 되살아난다 — 여명을 터뜨려 쓰러뜨리면 일어서지 못한다`); storyFlags.riseTip=1; } });
   return rl.length?rl:null; }
 function drawBattleUI(){ const b=battle;
+  if(!b.onLose&&storyFlags.s2Started){ const hs=cutHelpers(); if(hs.length){ const max=b.isBoss?2:1, left=Math.max(0,max-(b.cutN||0)), y=b.dawn!=null?39:24; // 도움 대기: 누가 · 몇 번 남았나
+      g.font='bold 9px sans-serif'; g.textAlign='left'; const tx=T`도움 대기 · ${hs.join(' · ')}`, w=Math.ceil(g.measureText(tx).width)+12+max*9;
+      g.fillStyle='rgba(8,10,20,.8)'; g.fillRect(8,y,w,12); g.fillStyle=left>0?'#cfe8ff':'#6a7488'; g.fillText(tx,12,y+9);
+      for(let i=0;i<max;i++){ g.fillStyle=i<left?'#ffd54a':'#3a4458'; g.beginPath(); g.arc(8+w-6-(max-1-i)*9,y+6,3,0,7); g.fill(); } } }
   if(b.dawn!=null){ const x=8,y=24,w=96; g.fillStyle='rgba(8,10,20,.8)'; g.fillRect(x,y,w,12); g.fillStyle=b.dawn>=100?(gtime%20<10?'#fff3b8':'#ffd54a'):'#c98a2a'; g.fillRect(x+1,y+1,Math.round((w-2)*b.dawn/100),10);
     g.strokeStyle='#ffd54a'; g.lineWidth=1; g.strokeRect(x+.5,y+.5,w-1,11); g.fillStyle='#fff'; g.font='bold 9px sans-serif'; g.textAlign='left'; g.fillText('여명',x+4,y+9.5);
     if(b.dawn>=100&&b.phase==='input') btn(x+w+4,y-2,100,16,'✦ 여명 터뜨리기',dawnBurst,{bg:'#5a4212',fg:'#fff3b8',bd:'#ffd54a',font:'bold 10px sans-serif'}); }
