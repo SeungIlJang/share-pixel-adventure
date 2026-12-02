@@ -41,7 +41,7 @@ function definePart(n,c){ CONTENT.parts.push(n); for(var k in c){ if(!CONTENT[k]
 <script src="data/part2.js?v=296b700d1d"></script>
 <script src="data/part3.js?v=a04976da70"></script>
 <script src="data/part4.js?v=27677a0823"></script>
-<script src="data/part5.js?v=22a4242780"></script>
+<script src="data/part5.js?v=e4aeb21634"></script>
 <script src="data/part6.js?v=8fbe0f3ad7"></script>
 <script src="data/art.js?v=5912973d2e"></script>
 <script>
@@ -57,7 +57,7 @@ const W=480,H=270,TILE=30;
    tr(s)  : ① 통째로 찾기 ② 앞뒤 빈칸을 떼고 찾기 ③ 앞에서부터 가장 긴 원문 조각을 차례로 바꾸기(이어 붙인 문장용)
    T`…`   : 값 자리가 든 문장. '{}의 공격! {} {}' 꼴의 열쇠로 찾아 '{0} attacks! {1} {2}' 꼴 번역에 값을 끼운다(말 순서를 바꿀 수 있다)
    trMiss : 번역을 찾지 못한 문장(개발용 — 콘솔에서 [...trMiss] 로 본다) */
-const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=4edd3a4051',ja:'data/lang-ja.js?v=71b6cc1f5a'}, LANG_KEY='pixel-adventure-lang';
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=3742c732a5',ja:'data/lang-ja.js?v=264b8f2fb1'}, LANG_KEY='pixel-adventure-lang';
 var LANGPACK=window.LANGPACK||(window.LANGPACK={});
 let LANG='ko', trDict=null, trIdx=null; const trCache=new Map(), trMiss=new Set(), HANGUL=/[가-힣]/;
 function useLang(){ const d=LANGPACK[LANG]; trCache.clear(); if(LANG==='ko'||!d){ trDict=null; trIdx=null; return; }
@@ -423,12 +423,12 @@ function benchCut(b,es,ps){ const m=bench[0], c=m&&BENCH_CUT[m.name]; if(!c) ret
   sfx(c.kind==='heal'||c.kind==='revive'?'heal':'slash'); cutTip(b);
   b.cutN=(b.cutN||0)+1; b.cutFx={name:m.name,color:c.color,why,what,t:CUT_SHOW}; return log; }
 function drawForm(){ g.textAlign='left'; g.fillStyle='#9fe8c4'; g.font='bold 13px sans-serif'; g.fillText('편성 바꾸기',14,19); const fw=g.measureText('편성 바꾸기').width;
-  g.fillStyle='#b8c2d8'; g.font='10px sans-serif'; g.fillText('싸움에 나설 다섯을 고른다. 남은 한 사람은 싸움에 끼어들어 돕는다',22+fw,19,W-30-fw);
+  g.fillStyle='#b8c2d8'; g.font='10px sans-serif'; g.fillText('싸움에 나설 다섯을 고른다. 남은 한 사람은 동행이 되어 싸움을 돕는다',22+fw,19,W-30-fw);
   const b=bench[0]; party.forEach((p,i)=>{ const y=28+i*32; g.fillStyle='rgba(18,22,34,.94)'; g.fillRect(8,y,W-16,29); drawHeroField(12,y,p);
     g.fillStyle=p.color||'#e8eef7'; g.font='bold 12px sans-serif'; g.fillText(p.name,48,y+13); g.fillStyle='#cdd6ea'; g.font='10px sans-serif'; g.fillText(jobName(p)+'  Lv'+p.lv,48,y+25);
     if(b) btn(W-150,y+4,134,21,T`${b.name}와(과) 바꾼다`,()=>{ const out=party[i]; party[i]=bench[0]; bench[0]=out; if(menuSel>=party.length) menuSel=0; sfx('sel'); },{font:'10px sans-serif'}); });
   if(b){ const y=28+party.length*32+4; g.fillStyle='rgba(40,36,14,.94)'; g.fillRect(8,y,W-16,29); drawHeroField(12,y,b); g.fillStyle=b.color||'#e8eef7'; g.font='bold 12px sans-serif'; g.fillText(b.name,48,y+13);
-    g.fillStyle='#ffd54a'; g.font='10px sans-serif'; g.fillText(jobName(b)+'  Lv'+b.lv+'  —  '+T`끼어들기: ${(BENCH_CUT[b.name]||{}).line||''}`,48,y+25,W-64); }
+    g.fillStyle='#ffd54a'; g.font='10px sans-serif'; g.fillText(jobName(b)+'  Lv'+b.lv+'  —  '+T`동행: ${(BENCH_CUT[b.name]||{}).line||''}`,48,y+25,W-64); }
   btn(W-62,H-24,54,20,'뒤로',()=>menuMode='party',{font:'11px sans-serif'}); }
 /* 연금 조합(누리): CONTENT.recipes=[{out,n,need:{재료 id:개수}}]. 재료는 마물의 전리품(ITEMS 의 mat:1) */
 const RECIPES=Object.values(CONTENT.recipes||{});
@@ -545,7 +545,7 @@ function loadArea(id,tx,ty,dir){ cur=AREAS[id]; if(!cur) return; cur.id=id;
   joy.active=false; joyDir=null; fieldMove=null;
   markSeen();
   if(cur.bgm&&bgm.started) playBGM(cur.bgm);
-  prints=[]; if(!cur.sled) sledOn=false; roamInit();
+  prints=[]; trail=[]; if(!cur.sled) sledOn=false; roamInit();
   if(cur.onEnter) runEvent(cur.onEnter); }
 /* 마을 사람의 그림: 모습을 잃은 사람(shade)은 그림자 그림, look 이 적혀 있으면 그 인물의 그림. 없으면 기본 모양 */
 function npcArt(n){ const N=ART.npcPx||{}, H=ART.heroPx||{}; if(typeof n.shade==='function'?n.shade():n.shade) return N[n.shadeLook]||N[n.child?'shadeChild':'shadeFolk']||null; return n.look?(N[n.look]||H[n.look]||HEROPX[n.look]||null):null; }
@@ -1004,7 +1004,7 @@ function fieldTap(p){ const tx=Math.floor((p.x+camOX)/TILE), ty=Math.floor((p.y+
    · 썰매(cur.sled): 타면 두 배로 빠르다  · 눈 위 발자국 · 입김
    · 숨은 강적은 그림자의 모습으로 제자리 둘레를 떠돈다
    · 녹일까 말까(CONTENT.thaws): 멈춘 것에 불씨를 써서 녹인다. 불씨는 정해진 수뿐이라 모두 녹일 수는 없다 */
-let roamers=[], roamT=0, prints=[], sledOn=false;
+let roamers=[], roamT=0, prints=[], sledOn=false, trail=[]; // trail: 주인공이 지나온 자리(동행이 그 뒤를 따라 걷는다)
 function coldLook(){ return !!cur&&!!cur.cold&&!storyFlags.part6Clear; } // 눈과 푸른 색조: 시즌 2의 결말(첫 아침)을 본 뒤에는 걷힌다. 싸움과 들판의 규칙(cur.cold)은 그대로다
 function fogOn(){ return coldLook()&&!!cur.noMap&&!storyFlags.s2c6done; } // 눈보라(눈앞만 보인다): 바람벽의 문지기를 쓰러뜨리면 걷힌다
 function uiCold(){ return state!=='title'&&coldLook(); }
@@ -1034,6 +1034,8 @@ function drawPrints(){ for(const [x,y,t] of prints){ const age=gtime-t; if(age>5
 function drawRoamers(){ for(const r of roamers){ const sx=r.px-camOX, sy=r.py-camOY; if(sx<-TILE||sy<-TILE||sx>W||sy>H) continue; const sp=roamSprite(r.id);
     g.fillStyle='rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE-4,9,3,0,0,7); g.fill(); if(!sp){ g.fillStyle='#c33'; g.fillRect(sx+9,sy+9,12,12); continue; }
     const w=sp.rows[0].length*sp.px, h=sp.rows.length*sp.px, bob=Math.round(Math.sin((gtime+r.x*9)/9)); drawPixSprite(sp.rows,sp.pal,Math.round(sx+(TILE-w)/2),Math.round(sy+TILE-4-h+bob),sp.px); } }
+/* 동행: 싸움에 나서지 않은 한 사람이 들판에서 주인공 뒤를 한 칸 떨어져 따라 걷는다(썰매를 탔을 때는 함께 탄 것으로 치고 그리지 않는다) */
+function drawCompanion(){ const c=bench[0]; if(!c||(sledOn&&cur.sled)) return; const t=trail[trail.length-13]||trail[0]; if(!t) return; if(t[0]===player.px&&t[1]===player.py) return; drawHeroField(t[0]-camOX,t[1]-camOY,c); }
 function drawSled(){ if(!(sledOn&&cur.sled)) return; const x=player.px-camOX, y=player.py-camOY; g.fillStyle='#6a4a2a'; g.fillRect(x+2,y+TILE-7,TILE-4,4); g.fillStyle='#c8d8e8'; g.fillRect(x,y+TILE-3,TILE,2); g.fillRect(x-1,y+TILE-6,2,4); }
 function drawBreath(){ if(!coldLook()) return; const t=gtime%170; if(t>44) return; const x=player.px-camOX+TILE/2+(player.dir==='left'?-8:player.dir==='right'?8:0), y=player.py-camOY+8-t*0.25;
   g.globalAlpha=0.5*(1-t/44); g.fillStyle='#fff'; g.beginPath(); g.arc(x,y,2+t*0.08,0,7); g.fill(); g.globalAlpha=1; }
@@ -1069,7 +1071,7 @@ function updateField(){ if(msg) return;
       if(tn!=='1'&&tn!=='9'&&!npcAt(nx,ny)){ player.x=nx; player.y=ny; player.moving=true; } }
     if(consume('confirm')) tryInteractFacing();
     if(consume('cancel')){ state='menu'; menuMode='party'; menuSel=0; } }
-  if(player.moving){ const tx=player.x*TILE,ty=player.y*TILE,sp=(player.slide||(sledOn&&cur.sled))?5:2.5;
+  if(player.moving){ const tx=player.x*TILE,ty=player.y*TILE,sp=(player.slide||(sledOn&&cur.sled))?5:2.5; if(bench.length){ trail.push([player.px,player.py]); if(trail.length>40) trail.shift(); }
     if(player.px<tx) player.px=Math.min(player.px+sp,tx); else if(player.px>tx) player.px=Math.max(player.px-sp,tx);
     if(player.py<ty) player.py=Math.min(player.py+sp,ty); else if(player.py>ty) player.py=Math.max(player.py-sp,ty);
     if(player.px===tx&&player.py===ty){ player.moving=false; player.steps++; if(coldLook()&&cur.theme==='ash'&&!(sledOn&&cur.sled)){ prints.push([player.x,player.y,gtime]); if(prints.length>36) prints.shift(); } onStep(); } } }
@@ -1230,7 +1232,7 @@ function drawField(){ const pal=cur.pal; g.fillStyle=pal.bg; g.fillRect(0,0,W,H)
     else if(typeof nz.shade==='function'?nz.shade():nz.shade){ chibi(sx,sy,'#24243a'); g.fillStyle='#ffd9a0'; g.fillRect(sx+TILE*0.36,sy+TILE*0.34,2,2); g.fillRect(sx+TILE*0.58,sy+TILE*0.34,2,2); } // 모습을 잃은 사람: 검은 윤곽에 눈빛만
     else chibi(sx,sy,nz.color); }
   drawLanterns();
-  drawPrints(); drawRoamers(); drawSled();
+  drawPrints(); drawRoamers(); drawCompanion(); drawSled();
   drawHeroField(player.px-camOX, player.py-camOY, party[0]);
   drawBreath();
   if(encAlert>0){ // 적 조우! — 머리 위 '!' 경고
@@ -2001,15 +2003,15 @@ function updateBattle(){ const b=battle;
   else if(b.phase==='done'){ if(consume('confirm')||consume('cancel')) endBattle(); } }
 /* 끼어들기: 싸움에 나서지 않은 동료(CONTENT.cutins — from 플래그가 선 뒤부터)가 턴 끝에 조건이 맞으면 끼어들어 돕는다. 길 전투 1번, 강적 2번.
    kind 'heal' = 아군 누군가 체력 1/3 아래일 때 전원 회복 · 'strike' = 적이 둘 이상이면 전체, 혼자 남은 적은 체력 절반 아래일 때 강하게 */
-/* 끼어들기는 여섯이 모인 뒤에만: 싸움에 나서지 않은 한 사람(bench)이 한 판에 한두 번 돕는다 */
+/* 동행(화면에서 부르는 이름): 여섯이 모인 뒤, 싸움에 나서지 않은 한 사람(bench)이 한 판에 한두 번 돕는다 */
 function tryCutIn(b){ if(!bench.length||b.onLose||(b.cutN||0)>=(b.isBoss?2:1)) return null; const es=aliveEnemies(), ps=livingParty(); if(!es.length||!ps.length) return null; return benchCut(b,es,ps); }
 /* 끼어들기를 알리는 띠: 첫 줄에 누가 도우러 왔는지, 둘째 줄에 왜 나섰고 무엇을 했는지 적는다(예: 「동료가 위험하다 → 전원 회복」) */
 const CUT_SHOW=96;
-function cutTip(b){ if(storyFlags.cutTip) return; storyFlags.cutTip=1; b.note='도움 — 싸움에 나서지 않은 동료가 한 판에 한두 번 스스로 돕는다. 명령하지 않아도 된다'; b.noteT=300; }
+function cutTip(b){ if(storyFlags.cutTip) return; storyFlags.cutTip=1; b.note='동행 — 싸움에 나서지 않은 한 사람이 한 판에 한두 번 스스로 돕는다'; b.noteT=300; }
 function cutHelpers(){ return bench.length?[bench[0].name]:[]; }
 function drawCutIn(b){ const c=b.cutFx; if(!c||c.t<=0) return; c.t--; const k=Math.min(1,(CUT_SHOW-c.t)/8), x=Math.round(W*(1-k)); // 오른쪽에서 밀려 들어오는 띠
   g.fillStyle='rgba(6,8,16,.9)'; g.fillRect(x,46,W,44); g.fillStyle=c.color; g.fillRect(x,46,W,2); g.fillRect(x,88,W,2); g.fillRect(x+10,52,4,32);
-  g.textAlign='left'; g.font='bold 14px sans-serif'; g.fillText(T`${c.name} — 도우러 끼어든다!`,x+22,64);
+  g.textAlign='left'; g.font='bold 14px sans-serif'; g.fillText(T`동행 ${c.name} — 도우러 나선다!`,x+22,64);
   if(c.what){ g.font='bold 11px sans-serif'; g.fillStyle='#e8eef7'; const a=tr(c.why), aw=g.measureText(a).width; g.fillText(a,x+22,81); g.fillStyle='#ffd54a'; g.fillText('→ '+tr(c.what),x+22+aw+8,81); } }
 function stepResolve(){ const b=battle; hitLag=0;
   { const rl=riseUndying(b); if(rl){ b.log=rl; b.note=rl[0]; b.noteT=170; b.auto=48; sfx('dark'); return; } } // 시즌 2: 죽지 않는 적
@@ -2227,7 +2229,7 @@ function riseUndying(b){ const rl=[]; b.enemies.forEach(e=>{ if(e.alive||!e.undy
   return rl.length?rl:null; }
 function drawBattleUI(){ const b=battle;
   if(!b.onLose&&storyFlags.s2Started){ const hs=cutHelpers(); if(hs.length){ const max=b.isBoss?2:1, left=Math.max(0,max-(b.cutN||0)), y=b.dawn!=null?39:24; // 도움 대기: 누가 · 몇 번 남았나
-      g.font='bold 9px sans-serif'; g.textAlign='left'; const tx=T`도움 대기 · ${hs.join(' · ')}`, w=Math.ceil(g.measureText(tx).width)+12+max*9;
+      g.font='bold 9px sans-serif'; g.textAlign='left'; const tx=T`동행 · ${hs.join(' · ')}`, w=Math.ceil(g.measureText(tx).width)+12+max*9;
       g.fillStyle='rgba(8,10,20,.8)'; g.fillRect(8,y,w,12); g.fillStyle=left>0?'#cfe8ff':'#6a7488'; g.fillText(tx,12,y+9);
       for(let i=0;i<max;i++){ g.fillStyle=i<left?'#ffd54a':'#3a4458'; g.beginPath(); g.arc(8+w-6-(max-1-i)*9,y+6,3,0,7); g.fill(); } } }
   if(b.dawn!=null){ const x=8,y=24,w=96; g.fillStyle='rgba(8,10,20,.8)'; g.fillRect(x,y,w,12); g.fillStyle=b.dawn>=100?(gtime%20<10?'#fff3b8':'#ffd54a'):'#c98a2a'; g.fillRect(x+1,y+1,Math.round((w-2)*b.dawn/100),10);
