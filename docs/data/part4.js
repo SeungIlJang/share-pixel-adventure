@@ -667,7 +667,7 @@ events:{
       "— 시즌 2 「떨어진 빛들」 · 제1부 「답하는 빛」 끝 —",
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
       "제2부 「멈춘 땅」으로 이어집니다 — 기슭 동쪽 ▣ 길로 나서면 첫서리 마을입니다." ],
-      ()=>{ F.part4Clear=true; saveGame(); }); },
+      ()=>{ F.part4Clear=true; saveGame(); partEndAd(()=>{}); }); },
 },
 });
 })();

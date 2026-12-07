@@ -784,7 +784,7 @@ events:{
       "— 모두의 픽셀모험 · 제2부 「그림자 군주」 끝 —",
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
       "이어서 제3부 「균열 너머」가 시작됩니다." ],
-      ()=>{ storyFlags.ch14done=true; storyFlags.part2Clear=true; saveGame(); runEvent('ev_p3_start'); saveGame(); }); }, // 첫 화면으로 나가지 않고 바로 3부로 이어진다
+      ()=>{ storyFlags.ch14done=true; storyFlags.part2Clear=true; saveGame(); partEndAd(()=>{ runEvent('ev_p3_start'); saveGame(); }); }); }, // 첫 화면으로 나가지 않고 바로 3부로 이어진다
 },
 });
 })();

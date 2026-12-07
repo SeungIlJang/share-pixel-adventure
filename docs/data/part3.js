@@ -1198,7 +1198,7 @@ events:{
         say('카엘','…누가, 답하고 있어.',K),
         "— 시즌 2에서 계속 —" ].map((l,i)=>Object.assign(typeof l==='string'?{t:l}:l,{pic:'s2teaser'},{frames:i<5?[0,2]:[0,1]})), // 「넷」 전까지는 등대만 숨 쉬고(첫째·셋째 장), 그 뒤로는 넷째 빛이 함께 깜빡인다(첫째·둘째 장)
       "이어하기를 누르면 근원에서 계속됩니다 — 숨은 강적과 전리품, 도감이 남아 있습니다." ],
-      ()=>{ F.ch22done=true; F.part3Clear=true; loadArea('sourcecore',16,10); saveGame(); stopBGM(); bgm.started=false; state='title'; titleSel=1; }); },
+      ()=>{ F.ch22done=true; F.part3Clear=true; loadArea('sourcecore',16,10); saveGame(); partEndAd(()=>{ stopBGM(); bgm.started=false; state='title'; titleSel=1; }); }); },
 },
 
 

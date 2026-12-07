@@ -574,7 +574,7 @@ events:{
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
       "플레이해 주셔서 감사합니다!  이어서 제2부가 시작됩니다." ],
       ()=>{ storyFlags.part1Clear=true; saveGame(); // 엔딩 후에도 최종 기록 유지(2부 인계용)
-        runEvent('ev_p2_start'); saveGame(); }); }, // 첫 화면으로 나가지 않고 바로 2부로 이어진다
+        partEndAd(()=>{ runEvent('ev_p2_start'); saveGame(); }); }); }, // 부가 끝날 때 광고 한 번 → 첫 화면으로 나가지 않고 바로 2부로 이어진다
 },
 bossScenes:{
     seal1:{ intro:[

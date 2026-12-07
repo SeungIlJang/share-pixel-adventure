@@ -446,7 +446,7 @@ events:{
         "붉은빛은 그대로 깜빡인다. 금빛은 — 깜빡이다가, 무언가에 가려진다. 손 모양의 그림자다.",
         say('카엘','…누가, 쥐었어.',K),
         "— 시즌 3에서 계속 —" ].map((l,i)=>Object.assign(typeof l==='string'?{t:l}:l,{pic:'s3teaser'},{frames:i<6?[0,1]:[2]}))), // 손이 나오기 전까지는 두 빛이 숨 쉬고(첫째·둘째 장), 그 뒤로는 금빛이 가려진 장만
-      ()=>{ F.s2c20done=true; F.part6Clear=true; loadArea('firstmorning',8,7); saveGame(); }); },
+      ()=>{ F.s2c20done=true; F.part6Clear=true; loadArea('firstmorning',8,7); saveGame(); partEndAd(()=>{}); }); },
   ev_s2_morning_enter:()=>{ if(storyFlags.s2MornIn) return; storyFlags.s2MornIn=true;
     showMsg([ "첫 아침의 마을. 굴뚝의 연기가 — 올라간다. 삼백 해 만에, 위로.",
       "사람들이 서로의 얼굴을 본다. 어제와 조금 다른 얼굴을." ]); },

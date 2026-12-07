@@ -91,7 +91,7 @@ Android Studio에서: **Build → Generate Signed Bundle / APK → Android App B
 | 앱 ID | `ca-app-pub-3940256099942544~3347511713` | `strings.xml` 의 `admob_app_id` |
 | 리워드 | `ca-app-pub-3940256099942544/5224354917` | 게임 `index.html` 의 `ADMOB_REWARD_ID` |
 | 배너 | `ca-app-pub-3940256099942544/6300978111` | 쓰지 않음 |
-| 전면 | `ca-app-pub-3940256099942544/1033173712` | 쓰지 않음 |
+| 전면 | `ca-app-pub-3940256099942544/1033173712` | 게임 `index.html` 의 `ADMOB_INTER_ID` (부가 끝날 때 한 번) |
 
 시험용 ID 로는 수익이 나지 않는다. **출시 전에 AdMob 콘솔에서 받은 실제 앱 ID·리워드 단위 ID 로 두 곳을 바꾼다.**
 리워드 단위 ID 는 게임 쪽에 있어 OTA 로 바뀌고, 앱 ID 는 재빌드가 필요하다.

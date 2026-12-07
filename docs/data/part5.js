@@ -530,7 +530,7 @@ events:{
       "— 시즌 2 「떨어진 빛들」 · 제2부 「멈춘 땅」 끝 —",
       '걸린 시간 '+fmtTime(playSec)+' · 그중 전투 '+fmtTime(battleSec)+' · 전투 '+fights+'번',
       "제3부 「끝이 있는 빛」으로 이어집니다 — 동쪽 ▣ 길로 나서면 탑 아래 야영지입니다." ],
-      ()=>{ F.part5Clear=true; saveGame(); }); },
+      ()=>{ F.part5Clear=true; saveGame(); partEndAd(()=>{}); }); },
 },
 });
 })();

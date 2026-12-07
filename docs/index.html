@@ -37,12 +37,12 @@ function definePart(n,c){ CONTENT.parts.push(n); for(var k in c){ if(!CONTENT[k]
   else { for(var id in c[k]) if(id in CONTENT[k]) CONTENT.clash.push(k+'.'+id+' (제'+n+'부가 덮어씀)'); Object.assign(CONTENT[k],c[k]); } } // 부끼리 이름이 겹치면 뒤의 부가 앞의 것을 덮어쓴다 — 겹침은 CONTENT.clash 에 남긴다
   if(CONTENT.clash.length&&window.console) console.warn('콘텐츠 이름 겹침: '+CONTENT.clash.join(', ')); }
 </script>
-<script src="data/part1.js?v=e44c75b64e"></script>
-<script src="data/part2.js?v=296b700d1d"></script>
-<script src="data/part3.js?v=a04976da70"></script>
-<script src="data/part4.js?v=27677a0823"></script>
-<script src="data/part5.js?v=e4aeb21634"></script>
-<script src="data/part6.js?v=8fbe0f3ad7"></script>
+<script src="data/part1.js?v=15555adb57"></script>
+<script src="data/part2.js?v=f9a8dcfb6a"></script>
+<script src="data/part3.js?v=569ec1c16b"></script>
+<script src="data/part4.js?v=d56fdfde64"></script>
+<script src="data/part5.js?v=1a95ecb674"></script>
+<script src="data/part6.js?v=e1ae59aa5a"></script>
 <script src="data/art.js?v=5912973d2e"></script>
 <script>
 "use strict";
@@ -57,7 +57,7 @@ const W=480,H=270,TILE=30;
    tr(s)  : ① 통째로 찾기 ② 앞뒤 빈칸을 떼고 찾기 ③ 앞에서부터 가장 긴 원문 조각을 차례로 바꾸기(이어 붙인 문장용)
    T`…`   : 값 자리가 든 문장. '{}의 공격! {} {}' 꼴의 열쇠로 찾아 '{0} attacks! {1} {2}' 꼴 번역에 값을 끼운다(말 순서를 바꿀 수 있다)
    trMiss : 번역을 찾지 못한 문장(개발용 — 콘솔에서 [...trMiss] 로 본다) */
-const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=3742c732a5',ja:'data/lang-ja.js?v=264b8f2fb1'}, LANG_KEY='pixel-adventure-lang';
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=6471ba7125',ja:'data/lang-ja.js?v=6b12424cd3'}, LANG_KEY='pixel-adventure-lang';
 var LANGPACK=window.LANGPACK||(window.LANGPACK={});
 let LANG='ko', trDict=null, trIdx=null; const trCache=new Map(), trMiss=new Set(), HANGUL=/[가-힣]/;
 function useLang(){ const d=LANGPACK[LANG]; trCache.clear(); if(LANG==='ko'||!d){ trDict=null; trIdx=null; return; }
@@ -575,7 +575,7 @@ function logGoals(){ for(const e of goalFlags()) if(storyFlags[e.flag]&&!runLog[
 function skipLogged(){ for(const e of goalFlags()) if(storyFlags[e.flag]&&!runLog[e.flag]) runLog[e.flag]={skip:1}; } // 이미 끝나 있던 목표: 언제 끝냈는지 모른다
 function fmtHM(t){ t=Math.floor(t/60); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); } // 시:분
 let saveInfoC=null, saveInfoT=0; // 첫 화면의 「이어하기」에 붙일 요약(2초마다 다시 읽는다)
-function saveInfo(){ const now=Date.now(); if(now-saveInfoT>2000){ saveInfoT=now; saveInfoC=null; try{ const d=readSave(); if(d){ const f=d.flags||{}; let n=1; while(f['part'+n+'Clear']) n++; if(n>3&&!f.s2Started) n=3; saveInfoC={part:n,sec:d.playSec||0}; } }catch(e){} } return saveInfoC; }
+function saveInfo(){ const now=Date.now(); if(now-saveInfoT>2000){ saveInfoT=now; saveInfoC=null; try{ const d=readSave(); if(d){ const f=d.flags||{}; let n=1; while(f['part'+n+'Clear']) n++; if(n>3&&!f.s2Started) n=3; saveInfoC={part:n,sec:d.playSec||0,s1Done:!!f.part3Clear&&!f.s2Started}; } }catch(e){} } return saveInfoC; }
 function fmtTime(t){ t=Math.floor(t); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), ss=t%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(ss).padStart(2,'0'); }
 let msg=null, flash=0, fieldMove=null, camOX=0, camOY=0, pops=[], shakeT=0, gtime=0, fx=[];
 /* 미니맵: 화면에 한 번이라도 들어온 칸만 보인다. seenMap[지역]=칸마다 0/1. 저장할 때는 6칸을 한 글자로 묶는다 */
@@ -922,8 +922,18 @@ function drawDev(){ const bw=404, bh=234, bx=(W-bw)/2, by=(H-bh)/2;
   g.textAlign='left';
   btn(bx+10,by+bh-30,120,22,'모두 끄고 잠그기',()=>{ DEV={}; devSave(); devPin=''; sfx('sel'); },{font:'11px sans-serif',fg:'#ffb0b0'});
   btn(bx+bw-74,by+bh-30,64,22,'닫기',()=>{ devOpen=false; sfx('sel'); },{font:'11px sans-serif'}); }
-function titleOptions(){ const o=[['새 게임',askNewGame]], all=DEV_MENU; if(hasSave()){ const si=saveInfo(); o.push([si?('이어하기 · '+partLabel(si.part)+' '+fmtHM(si.sec)):'이어하기',doContinue]); } for(const n of Object.keys(CONTENT.starts).map(Number).sort()){ if(n===4){ if(all||devOn('s2')) o.push(['시즌 2 시작 (시험)',startSeason2]); } else if(n>4){ if(all||(devOn('s2')&&devOn('parts'))) o.push([T`시즌 2 · ${n-3}부부터 시작`,()=>askStart(()=>startPart(n),T`시즌 2 · ${n-3}부부터 시작할까요?`)]); } else if(all||devOn('parts')) o.push([T`${n}부부터 시작`,()=>askStart(()=>startPart(n),T`${n}부부터 시작할까요?`)]); } return o; }
+function titleOptions(){ const o=[['새 게임',askNewGame]], all=DEV_MENU; if(hasSave()){ const si=saveInfo(); o.push([si?('이어하기 · '+partLabel(si.part)+' '+fmtHM(si.sec)):'이어하기',doContinue]); } for(const n of Object.keys(CONTENT.starts).map(Number).sort()){ if(n===4){ const si=hasSave()?saveInfo():null; if(all||devOn('s2')) o.push(['시즌 2 시작 (시험)',startSeason2]); else if(si&&si.s1Done) o.push([s2Unlocked()?'시즌 2 시작':'▶ 광고 보고 시즌 2 열기',s2Enter]); } else if(n>4){ if(all||(devOn('s2')&&devOn('parts'))) o.push([T`시즌 2 · ${n-3}부부터 시작`,()=>askStart(()=>startPart(n),T`시즌 2 · ${n-3}부부터 시작할까요?`)]); } else if(all||devOn('parts')) o.push([T`${n}부부터 시작`,()=>askStart(()=>startPart(n),T`${n}부부터 시작할까요?`)]); } return o; }
 /* 시즌 2 시작: 3부를 끝낸 기록이 있으면 그 일행 그대로 이어 가고, 없으면 미리 갖춘 일행으로 시작한다 */
+/* 시즌 2로 넘어가기: 시즌 1을 끝낸 기록이 있으면 첫 화면에 나온다. 처음 한 번은 보상형 광고를 끝까지 봐야 열린다(이 기기에 저장 — 한 번 열면 다시 묻지 않는다).
+   광고를 "누르게" 하는 것이 아니라 "보게" 하는 것이다 — 광고를 눌러야 보상을 주는 것은 광고 정책 위반이다.
+   웹처럼 광고가 아예 없는 곳에서는 그냥 열리고, 앱에서 광고를 세 번 못 불러오면 막히지 않게 그냥 연다 */
+const S2_KEY='pixel-adventure-s2open'; let s2Try=0, titleNote='', titleNoteT=0;
+function s2Unlocked(){ try{ return localStorage.getItem(S2_KEY)==='1'; }catch(e){ return false; } }
+function s2Open(){ try{ localStorage.setItem(S2_KEY,'1'); }catch(e){} startSeason2(); }
+function s2Enter(){ if(s2Unlocked()){ startSeason2(); return; }
+  if(!AD_TEST&&!window.RewardAd){ s2Open(); return; } // 광고가 없는 곳(웹)
+  if(adReady()){ adShow(s2Open); return; }
+  if(++s2Try>=3){ s2Open(); return; } titleNote='광고를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요'; titleNoteT=180; sfx('sel'); }
 function startSeason2(){ let d=null; try{ d=readSave(); }catch(e){} if(d&&d.flags&&d.flags.part3Clear&&!d.flags.s2Started){ bgm.started=true; if(loadGame()){ storyFlags.s2Started=true; state='field'; sfx('sel'); if(EVENTS.ev_p4_start) runEvent('ev_p4_start'); playBGM(cur?cur.bgm:'field'); return; } } askStart(()=>startPart(4),'시즌 2를 시작할까요?'); }
 function updateTitle(){ const o=titleOptions(), n=o.length; if(titleSel>=n) titleSel=0;
   if(devOpen){ if(consume('cancel')){ devOpen=false; devPin=''; } consume('confirm'); consume('up'); consume('down'); return; } // 개발자 모드 판이 떠 있는 동안 뒤의 메뉴는 움직이지 않는다
@@ -977,6 +987,7 @@ function drawTitle(){
   // 버튼
   { const o=titleOptions(), bh=o.length>4?16:o.length>2?19:22, y0=o.length>4?154:o.length>2?159:166; o.forEach((e,i)=>pxBtn(W/2-78,y0+i*(bh+3),156,bh,e[0],titleSel===i,e[1])); }
   g.fillStyle='#9aa6c2'; g.font='9px sans-serif'; g.textAlign='center'; g.fillText('오리지널 작품 · 2026',W/2,H-5); g.textAlign='left';
+  if(titleNoteT>0){ titleNoteT--; g.font='bold 11px sans-serif'; g.textAlign='center'; const nw=Math.ceil(g.measureText(titleNote).width)+18; g.fillStyle='rgba(6,8,16,.9)'; g.fillRect(W/2-nw/2,138,nw,18); g.fillStyle='#ffd54a'; g.fillText(titleNote,W/2,151); g.textAlign='left'; }
   if(!titleConfirm&&!devOpen) hz(W/2-82,28,164,60,()=>{ devOpen=true; devPin=''; devErr=0; sfx('sel'); }); // 세 봉인(보석)을 누르면 개발자 모드
   if(!titleConfirm) btn(W-80,6,74,18,'A/文 '+langName(),()=>{ sfx('sel'); cycleLang(); },{font:'bold 10px sans-serif',fg:'#c6ffe6'}); // 언어: 누를 때마다 한국어 → English → 日本語
   if(titleConfirm){ const bw=300,bh=96,bx=(W-bw)/2,by=(H-bh)/2;
@@ -1607,7 +1618,13 @@ function adReady(){ if(adBusy) return false; if(AD_TEST) return true; try{ retur
 function adShow(onReward){ if(!adReady()) return; sfx('sel');
   if(AD_TEST){ adSet({t:90,done:onReward}); return; }
   const me=adSet({since:Date.now()}); try{ window.RewardAd.show(ok=>{ if(adBusy!==me) return; adSet(null); if(ok) onReward(); }); }catch(e){ adSet(null); } }
-function updateAd(){ if(adBusy.t!=null){ if(--adBusy.t<=0){ const d=adBusy.done; adSet(null); d(); } } else if(Date.now()-adBusy.since>AD_STUCK_MS) adSet(null); } // 응답이 끝내 없으면 보상 없이 풀어 준다
+function updateAd(){ if(adBusy.t!=null){ if(--adBusy.t<=0){ const d=adBusy.done; adSet(null); d(); } } else if(Date.now()-adBusy.since>AD_STUCK_MS){ const a=adBusy.after; adSet(null); if(a) a(); } } // 응답이 끝내 없으면 보상 없이 풀어 준다(전면 광고는 그대로 다음으로 넘어간다)
+/* 부가 끝날 때의 전면 광고: 끝 인사를 다 읽은 뒤, 다음 부로 넘어가기 직전에 한 번. 광고가 준비되지 않았거나 웹에서는 그냥 넘어간다.
+   next = 광고가 닫힌 뒤(또는 광고가 없을 때) 이어서 할 일. 광고가 뜨든 안 뜨든 반드시 한 번 불린다 */
+function partEndAd(next){ if(adBusy){ next(); return; }
+  if(AD_TEST){ adSet({t:90,done:next}); return; }
+  let ok=false; try{ ok=!!(window.InterAd&&window.InterAd.ready()); }catch(e){} if(!ok){ next(); return; }
+  const me=adSet({since:Date.now(),after:next}); try{ window.InterAd.show(()=>{ if(adBusy!==me) return; adSet(null); next(); }); }catch(e){ adSet(null); next(); } }
 function drawAd(){ hotspots=[]; g.fillStyle='rgba(4,6,12,.94)'; g.fillRect(0,0,W,H); g.textAlign='center'; g.fillStyle='#cdd6ea'; g.font='13px sans-serif';
   g.fillText(adBusy.t!=null?'시험용 광고 — '+Math.ceil(adBusy.t/60)+'초':'광고를 불러오는 중…',W/2,H/2); g.textAlign='left'; }
 function adToday(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
@@ -1618,7 +1635,7 @@ function adGold(){ if(adGoldLeft()<=0) return; adShow(()=>{ const n=adGoldAmount
 /* AdMob 연결(앱 전용): 앱에 @capacitor-community/admob 플러그인이 들어 있을 때만 window.RewardAd 를 만든다. 웹에서는 아무 일도 하지 않는다.
    광고는 미리 하나 불러 두고, 보고 나면 다음 것을 다시 불러 둔다. 못 불러오면 30초 뒤에 다시 시도하고 그동안 버튼은 숨는다.
    ※ 아래 ID는 구글이 공개한 시험용 ID다. 출시 전에 실제 광고 단위 ID로 바꾼다(앱 ID는 app/BUILD.md 참고) */
-const ADMOB_REWARD_ID='ca-app-pub-3940256099942544/5224354917';
+const ADMOB_REWARD_ID='ca-app-pub-3940256099942544/5224354917', ADMOB_INTER_ID='ca-app-pub-3940256099942544/1033173712'; // 보상형 · 전면(부가 끝날 때) — 둘 다 시험용
 function adMobInit(){ const C=window.Capacitor, A=C&&C.Plugins&&C.Plugins.AdMob; if(!A||window.RewardAd) return false;
   let loaded=false, loading=false, pending=null, earned=false;
   const load=()=>{ if(loaded||loading) return; loading=true; A.prepareRewardVideoAd({adId:ADMOB_REWARD_ID}).then(()=>{ loaded=true; loading=false; },()=>{ loading=false; setTimeout(load,30000); }); };
@@ -1627,7 +1644,14 @@ function adMobInit(){ const C=window.Capacitor, A=C&&C.Plugins&&C.Plugins.AdMob;
   A.addListener('onRewardedVideoAdDismissed',finish);
   A.addListener('onRewardedVideoAdFailedToShow',finish);
   window.RewardAd={ ready:()=>loaded&&!pending, show:done=>{ pending=done; earned=false; Promise.resolve(A.showRewardVideoAd()).catch(()=>{ if(pending) finish(); }); } };
-  Promise.resolve(A.initialize()).then(load,()=>{}); return true; }
+  // 전면 광고(부가 끝날 때): 같은 방식으로 하나를 미리 불러 둔다
+  let iLoaded=false, iLoading=false, iPending=null;
+  const iLoad=()=>{ if(iLoaded||iLoading) return; iLoading=true; A.prepareInterstitial({adId:ADMOB_INTER_ID}).then(()=>{ iLoaded=true; iLoading=false; },()=>{ iLoading=false; setTimeout(iLoad,30000); }); };
+  const iFinish=()=>{ const d=iPending; iPending=null; iLoaded=false; if(d) d(); iLoad(); };
+  A.addListener('interstitialAdDismissed',iFinish);
+  A.addListener('interstitialAdFailedToShow',iFinish);
+  window.InterAd={ ready:()=>iLoaded&&!iPending, show:done=>{ iPending=done; Promise.resolve(A.showInterstitial()).catch(()=>{ if(iPending) iFinish(); }); } };
+  Promise.resolve(A.initialize()).then(()=>{ load(); iLoad(); },()=>{}); return true; }
 try{ adMobInit(); }catch(e){}
 /* 전멸했을 때 광고를 보고 그 자리에서 다시 일어선다 — 전투당 한 번, 지는 것이 정해진 이야기 전투는 제외 */
 function adReviveOk(){ const b=battle; return !!(b&&b.phase==='done'&&b.result==='lose'&&!b.onLose&&!b.adRevived&&adReady()); }
