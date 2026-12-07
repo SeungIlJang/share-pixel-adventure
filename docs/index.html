@@ -41,8 +41,8 @@ function definePart(n,c){ CONTENT.parts.push(n); for(var k in c){ if(!CONTENT[k]
 <script src="data/part2.js?v=f9a8dcfb6a"></script>
 <script src="data/part3.js?v=569ec1c16b"></script>
 <script src="data/part4.js?v=d56fdfde64"></script>
-<script src="data/part5.js?v=1a95ecb674"></script>
-<script src="data/part6.js?v=e1ae59aa5a"></script>
+<script src="data/part5.js?v=3d0b999cb8"></script>
+<script src="data/part6.js?v=5cb481a98c"></script>
 <script src="data/art.js?v=5912973d2e"></script>
 <script>
 "use strict";
@@ -57,7 +57,7 @@ const W=480,H=270,TILE=30;
    tr(s)  : ① 통째로 찾기 ② 앞뒤 빈칸을 떼고 찾기 ③ 앞에서부터 가장 긴 원문 조각을 차례로 바꾸기(이어 붙인 문장용)
    T`…`   : 값 자리가 든 문장. '{}의 공격! {} {}' 꼴의 열쇠로 찾아 '{0} attacks! {1} {2}' 꼴 번역에 값을 끼운다(말 순서를 바꿀 수 있다)
    trMiss : 번역을 찾지 못한 문장(개발용 — 콘솔에서 [...trMiss] 로 본다) */
-const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=6471ba7125',ja:'data/lang-ja.js?v=6b12424cd3'}, LANG_KEY='pixel-adventure-lang';
+const LANGS=[['ko','한국어'],['en','English'],['ja','日本語']], LANG_SRC={en:'data/lang-en.js?v=867258788c',ja:'data/lang-ja.js?v=534d4c01b5'}, LANG_KEY='pixel-adventure-lang';
 var LANGPACK=window.LANGPACK||(window.LANGPACK={});
 let LANG='ko', trDict=null, trIdx=null; const trCache=new Map(), trMiss=new Set(), HANGUL=/[가-힣]/;
 function useLang(){ const d=LANGPACK[LANG]; trCache.clear(); if(LANG==='ko'||!d){ trDict=null; trIdx=null; return; }
@@ -409,7 +409,7 @@ function allMembers(){ return party.concat(bench); }
 function memberOf(name){ return allMembers().find(p=>p.name===name)||null; }
 const BENCH_CUT={ '테리':{kind:'finish',color:'#7cc4ff',line:'테리가 뛰어들어 마무리를 벤다!'}, '카엘':{kind:'aoe',color:'#c79bff',line:'카엘의 주문이 싸움터를 덮는다!'},
   '미아':{kind:'heal',color:'#9fe8c4',line:'미아의 기도가 모두를 감싼다. (전원 회복)'}, '코르':{kind:'interrupt',color:'#f0c27a',line:'코르의 화살이 모으던 힘을 끊는다!'},
-  '사나':{kind:'line',color:'#7fd6d0',line:'사나의 작살이 늘어선 적을 한 줄로 꿴다!'}, '누리':{kind:'revive',color:'#d8b04a',line:'누리가 약병을 던진다! (쓰러진 동료를 일으킨다)'} };
+  '사나':{kind:'line',color:'#7fd6d0',line:'사나의 작살이 늘어선 적을 한 줄로 꿴다!'}, '여울':{kind:'revive',color:'#d8b04a',line:'여울이 약병을 던진다! (쓰러진 동료를 일으킨다)'} };
 function benchCut(b,es,ps){ const m=bench[0], c=m&&BENCH_CUT[m.name]; if(!c) return null; const log=[T`${m.name} — 끼어들기!`, c.line], st=Math.max(atkOf(m),magOf(m));
   const hit=(e,mult)=>{ const d=dmgMag(st,mult,e.def||0); e.hp-=d; e.flash=8; popE(e,'-'+d); hitFx(e,'slash',c.color); if(e.hp<=0){ e.hp=0; e.alive=false; e_die(e); log.push(T`${e.name} 쓰러짐!`); } };
   let why='', what='';
@@ -430,7 +430,7 @@ function drawForm(){ g.textAlign='left'; g.fillStyle='#9fe8c4'; g.font='bold 13p
   if(b){ const y=28+party.length*32+4; g.fillStyle='rgba(40,36,14,.94)'; g.fillRect(8,y,W-16,29); drawHeroField(12,y,b); g.fillStyle=b.color||'#e8eef7'; g.font='bold 12px sans-serif'; g.fillText(b.name,48,y+13);
     g.fillStyle='#ffd54a'; g.font='10px sans-serif'; g.fillText(jobName(b)+'  Lv'+b.lv+'  —  '+T`동행: ${(BENCH_CUT[b.name]||{}).line||''}`,48,y+25,W-64); }
   btn(W-62,H-24,54,20,'뒤로',()=>menuMode='party',{font:'11px sans-serif'}); }
-/* 연금 조합(누리): CONTENT.recipes=[{out,n,need:{재료 id:개수}}]. 재료는 마물의 전리품(ITEMS 의 mat:1) */
+/* 연금 조합(여울): CONTENT.recipes=[{out,n,need:{재료 id:개수}}]. 재료는 마물의 전리품(ITEMS 의 mat:1) */
 const RECIPES=Object.values(CONTENT.recipes||{});
 function canBrew(r){ return Object.keys(r.need).every(k=>(inventory[k]||0)>=r.need[k]); }
 function drawBrew(){ g.textAlign='left'; g.fillStyle='#d8b04a'; g.font='bold 13px sans-serif'; g.fillText('연금 조합',14,19); const bw=g.measureText('연금 조합').width;
@@ -680,7 +680,7 @@ function migrateSave(d){ const v=d.v||2;
   d.v=SAVE_VER; return d; }
 function readSave(){ try{ const raw=localStorage.getItem(SAVE_KEY)||localStorage.getItem(LEGACY_KEY); if(!raw) return null; const d=JSON.parse(raw); return d?migrateSave(d):null; }catch(e){ return null; } }
 function loadGame(){ try{ const d=readSave(); if(!d) return false;
-  party=d.party; bench=d.bench||[]; bench.forEach(p=>{ learnSkills(p); }); gold=d.gold||0; inventory=d.inventory||{potion:1}; sealsFixed=d.sealsFixed==null?3:d.sealsFixed; bossStage=d.bossStage||0; chests=d.chests||{}; storyFlags=d.flags||{}; mapNote=pastMaps(storyFlags,chests); seenMap=unpackSeen(d.seen); battleSec=d.battleSec||0; fights=d.fights||0; runLog=d.log||{}; if(!d.log) skipLogged();
+  party=d.party; bench=d.bench||[]; bench.forEach(p=>{ learnSkills(p); }); party.concat(bench).forEach(p=>{ if(p.name==='\uB204\uB9AC') p.name='여울'; }); /* 연금술사의 이름이 누리에서 여울로 바뀌었다 — 옛 기록의 이름을 고친다 */ gold=d.gold||0; inventory=d.inventory||{potion:1}; sealsFixed=d.sealsFixed==null?3:d.sealsFixed; bossStage=d.bossStage||0; chests=d.chests||{}; storyFlags=d.flags||{}; mapNote=pastMaps(storyFlags,chests); seenMap=unpackSeen(d.seen); battleSec=d.battleSec||0; fights=d.fights||0; runLog=d.log||{}; if(!d.log) skipLogged();
   choices=d.choices||{}; playSec=d.playSec||0; retroNote=d.retroLoot||0;
   const area=AREAS[d.area]?d.area:'village', dir=(d.player&&d.player.dir)||'down'; let px=(d.player&&d.player.x)||3, py=(d.player&&d.player.y)||3;
   { const A=AREAS[area], rp=A.respawn; if(rp&&(d.rev||0)!==(A.rev||0)){ px=rp.x; py=rp.y; } } // 저장한 뒤 지도가 다시 지어졌으면(rev 가 다르면) 옛 좌표는 벽 속일 수 있다 → 그 지역의 안전한 자리에서 시작
@@ -1352,7 +1352,7 @@ function drawMenu(){ drawField(); hotspots=[]; /* 가려진 들판 화면의 버
     btn(bx,H-24,48,20,'기록',()=>{menuMode='feat';},{fg:'#ffd54a'}); bx+=52;
     if(tile(player.x,player.y)==='3'&&party.some(q=>q.job&&!q.guest)) btn(W-236,3,82,16,'직업 다시 고르기',()=>{menuMode='respec'; respec.who=null;},{bg:'#2a3a4a',fg:'#9fe8c4',font:'10px sans-serif'}); // 제단 위에 서 있을 때만
     if(bench.length) btn(8,H-46,84,18,'편성 바꾸기',()=>{menuMode='form';},{bg:'#2a3a4a',fg:'#9fe8c4',font:'10px sans-serif'}); // 여섯이 모인 뒤
-    if(RECIPES.length&&memberOf('누리')) btn(bench.length?96:8,H-46,70,18,'연금 조합',()=>{menuMode='brew';},{bg:'#3a3222',fg:'#ffd54a',font:'10px sans-serif'});
+    if(RECIPES.length&&memberOf('여울')) btn(bench.length?96:8,H-46,70,18,'연금 조합',()=>{menuMode='brew';},{bg:'#3a3222',fg:'#ffd54a',font:'10px sans-serif'});
     if(JOBTEST||devOn('job')) btn(W-150,3,74,16,'전직 시험',()=>{menuMode='job';},{bg:'#3a2a4a',fg:'#e0c0ff',font:'10px sans-serif'});
     btn(W-62,H-24,54,20,'닫기',()=>state='field',{font:'11px sans-serif'});
   } else if(menuMode==='item'){

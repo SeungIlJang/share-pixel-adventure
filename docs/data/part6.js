@@ -49,7 +49,7 @@ definePart(6,{
 talks:{
   s2t15:{ch:37,when:'p6Started',title:'탑 아래의 밤',lines:[
     ['코르','저 탑, 층마다 이름이 붙어 있다며.'],
-    ['누리','끝나지 못한 작별, 낫지 않은 상처, 지키지 못한 약속, 부르지 못한 이름. 칼릭이 삼백 해 동안 모은 것들이야.'],
+    ['여울','끝나지 못한 작별, 낫지 않은 상처, 지키지 못한 약속, 부르지 못한 이름. 칼릭이 삼백 해 동안 모은 것들이야.'],
     ['미아','…멈춘 사람들이 끝내지 못한 것들이네요.'],
     ['사나','우리 것도 있을까.'],
     ['카엘','있을 거야. 끝내지 못한 게 없는 사람은 없으니까.'],
@@ -63,7 +63,7 @@ talks:{
     ['사나','…여섯이야. 란도 넣어.'] ]},
   s2t20:{ch:42,when:'s2c19done',title:'하늘 바다에서',lines:[
     ['카엘','저기 봐. 멀리 떠 있는 것. 금빛 하나, 붉은빛 하나.'],
-    ['누리','한낮이랑 노을이네. 조각이 더 있었구나.'],
+    ['여울','한낮이랑 노을이네. 조각이 더 있었구나.'],
     ['카엘','칼릭이 그랬지. 「나는 모으는 손 가운데 하나였을 뿐」이라고.'],
     ['코르','그 말은 손이 더 있다는 거잖아.'],
     ['미아','…오늘은 저것까지 걱정하지 말아요. 오늘은 아침을 찾으러 온 거니까.'],
@@ -299,10 +299,10 @@ areas:{
     warps:[ {x:1,y:5,to:'towercamp',tx:13,ty:5,label:'탑 아래'} ], onEnter:'ev_s2_morning_enter' },
 },
 
-/* 시즌 2 · 3부부터 시작(개발자 모드): 2부를 끝낸 일행 — 레벨 50, 여섯(누리는 대기) */
+/* 시즌 2 · 3부부터 시작(개발자 모드): 2부를 끝낸 일행 — 레벨 50, 여섯(여울은 대기) */
 starts:{
   6:()=>{ CONTENT.starts[5](); const F=storyFlags; for(const k of ['p5Started','s2c8done','s2c9done','s2c10done','nuriJoined','s2c11done','s2c12done','s2c13done','s2c14done','part5Clear']) F[k]=true;
-    joinMember('누리'); const n=memberOf('누리'), s=memberOf('사나'); if(n) changeJob(n,'brewer'); if(s&&!s.job2) advanceJob(s,inheritFor(s.job)[0]);
+    joinMember('여울'); const n=memberOf('여울'), s=memberOf('사나'); if(n) changeJob(n,'brewer'); if(s&&!s.job2) advanceJob(s,inheritFor(s.job)[0]);
     allMembers().forEach(p=>{ while(p.lv<50) levelUp(p); p.hp=p.maxhp; p.mp=p.maxmp; });
     Object.assign(inventory,{megaPotion:10,megaEther:8,revive:6,elixir:3, vigilSword:1,vigilStaff:2,vigilBow:1,vigilSpear:1,vigilFlask:1,vigilPlate:3,vigilRobe:3,vigilHelm:6}); gold=20000; allMembers().forEach(p=>equipBest(p)); },
 },
@@ -310,13 +310,13 @@ starts:{
 events:{
   /* ================= 제15장 「탑 아래」 ================= */
   ev_p6_start:()=>{ const F=storyFlags; if(F.p6Started) return; F.p6Started=true; F.embers=embersLeft()+2; loadArea('towercamp',2,5,'right');
-    const n=memberOf('누리'); let got=null; if(n&&n.job&&!n.job2) got=advanceJob(n,inheritFor(n.job)[0]);
+    const n=memberOf('여울'); let got=null; if(n&&n.job&&!n.job2) got=advanceJob(n,inheritFor(n.job)[0]);
     showMsg([
       "— 시즌 2 「떨어진 빛들」 · 제3부 「끝이 있는 빛」 —",
       "서리탑 아래. 풀려 가는 땅에서 걸어 나온 사람들이 천막을 치고 있다. 그 사이에, 낯익은 얼굴들 — 군주의 사도들이 섞여 있다.",
       say('조수의 사도','늦었지? 물길이 얼어서 돌아왔어. 군주도 오셨어. 위에서 기다리신대.',LORD),
-      say('누리','탑에 들어가기 전에 이거 하나만. 감옥에서 본 장부로 드디어 풀었어 — 두 빛을 섞는 법.',NURI),
-      got?('누리 — 「'+jobName(n)+'」(으)로 나아갔다!  '+got.join(' · ')):'누리가 새 약병을 흔들어 보인다.',
+      say('여울','탑에 들어가기 전에 이거 하나만. 감옥에서 본 장부로 드디어 풀었어 — 두 빛을 섞는 법.',NURI),
+      got?('여울 — 「'+jobName(n)+'」(으)로 나아갔다!  '+got.join(' · ')):'여울이 새 약병을 흔들어 보인다.',
       "(불씨를 둘 더 얻었다 — 멈춘 것을 녹일 수 있다.)",
       "— 제15장 「탑 아래」 —",
       "야영지에서 채비하고, 북쪽 ▣ 서리탑으로 들어가자. 탑의 층마다, 누군가 끝내지 못한 것이 기다린다." ], ()=>{ saveGame(); }); },
@@ -363,16 +363,16 @@ events:{
       say('별지기','서쪽 곳간을 보고 가라. 그가 무엇을 쌓았는지 알아야, 무엇을 돌려줄지 안다.',STAR) ]); },
   ev_s2_granary_enter:()=>{ if(storyFlags.s2GranIn) return; storyFlags.s2GranIn=true;
     showMsg([ "곳간 — 천장까지 쌓인 등롱. 도시의 창고는 여기에 대면 서랍 한 칸이었다.",
-      say('누리','…삼백 해 치야. 이 땅 사람 전부의.',NURI) ]); },
+      say('여울','…삼백 해 치야. 이 땅 사람 전부의.',NURI) ]); },
   ev_s2_granary:()=>{ const F=storyFlags; if(F.s2c17done) return; if(F.granDown){ runEvent('ev_s2_granary_after'); return; }
     showMsg([ "곳간 한가운데의 큰 저울. 한쪽 접시에는 등롱이, 다른 쪽에는 — 아무것도 없다. 그런데도 기울지 않는다.",
       say('카엘','먹고 있어. 달아 놓은 만큼 칼릭이 먹는 거야. 그래서 한쪽이 비어 있어.',K),
       "근위들이 저울을 막아선다." ], ()=>{ startBattle(['kalikGuard','granaryScale','kalikGuard'],true,{onWin:'ev_s2_granary_after'}); }); },
   ev_s2_granary_after:()=>{ const F=storyFlags; F.granDown=true; F.s2c17done=true; saveGame();
     showMsg([ "저울이 멈춘다. 등롱들이 희미하게 떨린다. 제 주인을 기억하는 것처럼.",
-      say('누리','돌려줄 수 있어. 한꺼번에는 안 돼 — 그럼 또 풀려. 한 해에 한 해씩. 그게 맞는 속도야.',NURI),
+      say('여울','돌려줄 수 있어. 한꺼번에는 안 돼 — 그럼 또 풀려. 한 해에 한 해씩. 그게 맞는 속도야.',NURI),
       say('사나','삼백 해가 걸린다는 거네.',SANA),
-      say('누리','응. 근데 가는 거잖아. 멈춘 거랑은 달라.',NURI),
+      say('여울','응. 근데 가는 거잖아. 멈춘 거랑은 달라.',NURI),
       "— 제18장 「별의 계단」 —", "쉼터 북쪽 ▣ 별의 계단이 열렸다." ], ()=>{ saveGame(); }); },
   /* ================= 제18장 「별의 계단」 ================= */
   ev_s2_stair_enter:()=>{ const F=storyFlags; if(F.s2StairIn) return; F.s2StairIn=true; F.lordWith=true;
@@ -390,7 +390,7 @@ events:{
       say('칼릭','흩어진 빛은 약하다. 여명은 모습을 주고, 별빛은 멈추고 — 저마다 반쪽이다. 한 손에 모여야 온전해진다.',KAL),
       say('카엘','그 손이 왜 네 손이어야 하는데.',K),
       say('칼릭','삼백 해를 굶지 않고 버틴 손이 내 손뿐이니까.',KAL),
-      say('누리','남의 시간을 먹고 버틴 거잖아. 그건 버틴 게 아니라 뺏은 거야.',NURI) ], ()=>{ startBattle(['kalik','kalikGuard','kalikGuard'],true,{onWin:'ev_s2_kalik2_after'}); }); },
+      say('여울','남의 시간을 먹고 버틴 거잖아. 그건 버틴 게 아니라 뺏은 거야.',NURI) ], ()=>{ startBattle(['kalik','kalikGuard','kalikGuard'],true,{onWin:'ev_s2_kalik2_after'}); }); },
   ev_s2_kalik2_after:()=>{ const F=storyFlags; F.kalikDown=true; F.s2c19done=true; saveGame();
     showMsg([ "칼릭이 무릎을 꿇는다. 그런데 — 웃는다. 두 빛을 제 가슴에 밀어 넣는다.",
       say('칼릭','나는 모으는 손 가운데 하나였을 뿐이다. 손은 꺾여도, 모인 것은 남는다.',KAL),
@@ -405,19 +405,19 @@ events:{
   /* ================= 제20장 「검은 해」 ================= */
   ev_s2_sun_enter:()=>{ if(storyFlags.s2SunIn) return; storyFlags.s2SunIn=true;
     showMsg([ "검은 해의 속 — 삼켜진 빛들이 벽처럼 서 있다. 시간이 거꾸로 흐르는 소리가 난다.",
-      say('누리','두 빛이 서로 못 섞여서 엉긴 거야. 섞어 주면 풀려. 가운데까지만 데려다줘.',NURI) ]); },
+      say('여울','두 빛이 서로 못 섞여서 엉긴 거야. 섞어 주면 풀려. 가운데까지만 데려다줘.',NURI) ]); },
   ev_s2_sun:()=>{ const F=storyFlags; if(F.part6Clear) return; if(F.sunDown){ runEvent('ev_s2_sun2'); return; }
     showMsg([ "한가운데. 빛을 삼킨 것이 눈을 뜬다. 칼릭의 얼굴은 이미 없다. 굶주림만 남았다.",
       say('테리','끝이 있는 걸 두려워해서 여기까지 온 거지. 그럼 끝을 보여 주자.',T) ], ()=>{ startBattle(['blackSun'],true,{onWin:'ev_s2_sun2'}); }); },
   ev_s2_sun2:()=>{ const F=storyFlags; F.sunDown=true; saveGame();
     showMsg([ "검은 껍질이 갈라진다. 안에서 — 두 빛이 서로를 물고 엉긴 알맹이가 드러난다.",
-      say('누리','지금이야! 섞을게 — 버텨 줘!',NURI) ], ()=>{ startBattle(['blackSunCore'],true,{onWin:'ev_s2_ending'}); }); },
+      say('여울','지금이야! 섞을게 — 버텨 줘!',NURI) ], ()=>{ startBattle(['blackSunCore'],true,{onWin:'ev_s2_ending'}); }); },
   /* ================= 제21장 「첫 아침」 ================= */
   ev_s2_ending:()=>{ const F=storyFlags; saveGame(); playBGM('field');
     showMsg([
-      "누리의 약병이 알맹이 한가운데서 깨진다. 여명과 별빛이 — 처음으로, 서로 섞인다.",
+      "여울의 약병이 알맹이 한가운데서 깨진다. 여명과 별빛이 — 처음으로, 서로 섞인다.",
       "따뜻하지도 차갑지도 않은 빛. 모습을 주되 가두지 않고, 붙들되 멈추지 않는 빛.",
-      say('누리','됐다. 섞였어. 이제 저건 누구 손에도 안 모여.',NURI),
+      say('여울','됐다. 섞였어. 이제 저건 누구 손에도 안 모여.',NURI),
       "검은 해가 안쪽에서부터 풀린다. 삼켜졌던 시간이 쏟아져 나와, 탑을 타고, 땅으로 내려간다.",
       say('그림자 군주','가거라. 내 몫의 빛은 내가 들고 돌아간다. 빚은 여기까지다.',LORD),
       "— 내려가는 길 —",
