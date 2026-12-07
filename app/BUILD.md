@@ -85,17 +85,56 @@ Android Studio에서: **Build → Generate Signed Bundle / APK → Android App B
    앱 ID 가 없으면 앱이 켜지자마자 종료된다.
 4. `versionCode` 를 올리고 AAB 를 다시 만든다.
 
-### 지금 들어 있는 ID 는 구글 공개 시험용이다
-| 용도 | ID | 넣는 곳 |
-|---|---|---|
-| 앱 ID | `ca-app-pub-3940256099942544~3347511713` | `strings.xml` 의 `admob_app_id` |
-| 리워드 | `ca-app-pub-3940256099942544/5224354917` | 게임 `index.html` 의 `ADMOB_REWARD_ID` |
-| 배너 | `ca-app-pub-3940256099942544/6300978111` | 쓰지 않음 |
-| 전면 | `ca-app-pub-3940256099942544/1033173712` | 게임 `index.html` 의 `ADMOB_INTER_ID` (부가 끝날 때 한 번) |
+### 광고 스위치 — 지금은 꺼져 있다 (2026-12-07)
 
-시험용 ID 로는 수익이 나지 않는다. **출시 전에 AdMob 콘솔에서 받은 실제 앱 ID·리워드 단위 ID 로 두 곳을 바꾼다.**
-리워드 단위 ID 는 게임 쪽에 있어 OTA 로 바뀌고, 앱 ID 는 재빌드가 필요하다.
-Play Console 의 "광고 포함" 선언과 데이터 보안 양식도 함께 고친다.
+**규칙: 광고는 프로덕션에서만 나간다. 테스트 트랙에서는 구글 시험용 광고조차 띄우지 않는다.**
+2026-11-02 에 비공개 테스터의 실광고 탭으로 AdMob 계정이 29일 정지됐다. 한 번 더 걸리면
+광고를 아예 못 하게 된다.
+
+이 앱은 OTA(`server.url` → GitHub Pages)라 **테스트 트랙과 프로덕션이 같은 `index.html` 을
+받는다.** 빌드 플래그로 못 가르므로 테스트용 AAB 의 UA 에 박은 `MSAdsTest` 토큰으로 가른다
+(`capacitor.config.json` 의 `appendUserAgent`). 토큰이 있으면 = 테스트 = 광고 끔.
+
+`docs/index.html` 의 스위치:
+
+```js
+const ADMOB_REWARD_REAL='';   // ← 실 보상형 단위 ID
+const ADMOB_INTER_REAL ='';   // ← 실 전면 단위 ID
+const ADS_ENABLED=false;      // ← 프로덕션 승인 전까지 false
+const ADS_ON = ADS_ENABLED && !AD_TRACK_TEST && !!ADMOB_REWARD_REAL;
+```
+
+`ADS_ON` 이 false 면 `adMobInit()` 이 첫 줄에서 빠져나가 **SDK 초기화도, 광고 미리 불러오기도
+하지 않는다** — 요청 자체가 나가지 않는다. `*_REAL` 이 비어 있으면 `ADS_ENABLED` 를 켜도
+광고가 안 나간다. 시험용 ID 가 실수로 프로덕션에 나가는 길을 막아 둔 것이다.
+
+### 켜는 순서 (프로덕션 승인된 뒤에만)
+
+1. Play 프로덕션 승인 → 앱이 스토어에 공개로 뜬다
+   (**공개되기 전에는 AdMob 에서 앱을 만들 수 없다** — Add app 의 Google Play 검색에 안 잡힌다)
+2. AdMob 콘솔 → 앱 추가(Android, 스토어에서 검색해 연결) → 보상형·전면 단위 생성
+3. AdMob 자체 심사 2~3일(`Getting ready`, 그동안 노출 제한)
+4. 아래 세 곳을 채운다
+
+| 용도 | 지금 값 | 넣는 곳 | 반영 |
+|---|---|---|---|
+| 앱 ID | `ca-app-pub-3940256099942544~3347511713` (시험용) | `strings.xml` 의 `admob_app_id` | **재빌드 필요** |
+| 리워드 단위 | 비어 있음 (시험용으로 폴백) | `index.html` 의 `ADMOB_REWARD_REAL` | OTA |
+| 전면 단위 | 비어 있음 (시험용으로 폴백) | `index.html` 의 `ADMOB_INTER_REAL` | OTA |
+| 배너 | 쓰지 않음 | — | — |
+
+5. `ADS_ENABLED=true` 로 바꾼다
+6. Play Console 의 "광고 포함" 선언과 데이터 보안 양식을 함께 고친다
+
+### 전면광고는 조용할 때만 띄운다 (오클릭 방지)
+
+부의 마지막 대사는 화면 전체를 탭해서 넘긴다. 그 콜백에서 곧바로 전면광고를 띄우면 대사를
+넘기려던 손가락이 광고 위로 떨어진다 — 구글이 금지하는 '실수 클릭 유도'다. 같은 사고로
+2026-12-05~06 에 갤로그 20.0%, 딱지치기 28.6% 까지 CTR 이 튀었다(정상 0.5~2%).
+
+그래서 `partEndAd()` 는 **화면에 닿아 있는 손가락이 없고 그 뒤로도 800ms 동안 입력이 없을
+때만** 띄운다. 기다리는 동안은 `adBusy` 로 게임을 멈춰 둔다. 6초 안에 조용해지지 않으면
+광고를 거르고 이야기를 그대로 잇는다. **`window.InterAd.show()` 를 직접 부르지 말 것.**
 
 ## 서명 키
 ⚠️ 키스토어 파일·비밀번호는 **안전하게 백업**(분실 시 업데이트 불가). Play 앱 서명 사용 권장.
