@@ -6,7 +6,10 @@
   "scripts": {
     "sync": "cap sync android",
     "open": "cap open android",
-    "build:aab": "cd android && gradlew.bat bundleRelease"
+    "build:aab": "cd android && gradlew.bat bundleRelease",
+    "ads": "node tools/set-ads-mode.mjs",
+    "ads:test": "node tools/set-ads-mode.mjs test",
+    "ads:real": "node tools/set-ads-mode.mjs real"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.5.1",

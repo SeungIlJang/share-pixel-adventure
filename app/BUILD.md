@@ -95,6 +95,25 @@ Android Studio에서: **Build → Generate Signed Bundle / APK → Android App B
 받는다.** 빌드 플래그로 못 가르므로 테스트용 AAB 의 UA 에 박은 `MSAdsTest` 토큰으로 가른다
 (`capacitor.config.json` 의 `appendUserAgent`). 토큰이 있으면 = 테스트 = 광고 끔.
 
+#### 토큰은 손으로 넣지 말고 스크립트로 (`app/` 에서)
+
+```bat
+npm run ads           :: 현재 모드만 출력
+npm run ads:test      :: appendUserAgent 에 MSAdsTest 추가 → 광고 끔
+npm run ads:real      :: 토큰 제거 → 실광고 (저장소 기본값)
+```
+
+- **반드시 `npx cap sync android` 앞에서** 실행한다. sync 가 이 값을 안드로이드 에셋으로 복사한다.
+- **테스트 AAB 를 만든 뒤에는 `npm run ads:real` 로 되돌린다.** 안 되돌리면 다음 프로덕션
+  빌드가 광고를 안 띄워 수익이 0 이 된다. 여러 번 실행해도 토큰은 중복되지 않고, UA 에 있던
+  다른 토큰은 건드리지 않는다.
+- 저장소에는 **항상 `real`(토큰 없음) 상태로 커밋**한다.
+
+| 보내는 곳 | 순서 |
+|---|---|
+| 비공개 테스트 트랙 | `npm run ads:test` → `npx cap sync android` → AAB → **`npm run ads:real`** |
+| 프로덕션 | `npm run ads:real` → `npx cap sync android` → AAB |
+
 `docs/index.html` 의 스위치:
 
 ```js
