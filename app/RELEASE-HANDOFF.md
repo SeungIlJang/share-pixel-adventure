@@ -14,15 +14,19 @@
 
 ## 빌드에 들어가야 하는 것
 1. **AdMob 플러그인** — `@capacitor-community/admob` 가 `package.json` 에 있다. `npm install` → `npx cap sync android`.
-2. **AdMob 앱 ID(시험용 그대로)** — `AndroidManifest.xml` 의 `<application>` 안:
+2. **AdMob 앱 ID — 이제 실제 ID 를 넣는다(2026-12-10 변경)** — `AndroidManifest.xml` 의 `<application>` 안:
    ```xml
    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />
    ```
    `res/values/strings.xml`:
    ```xml
-   <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+   <string name="admob_app_id">ca-app-pub-9017259597860535~8539209141</string>
    ```
-   **소유자 결정(2026-12-04): 시험용 ID 로 승인을 받고, 스토어에 최종으로 올라간 뒤 실제 ID 로 바꾼다.** 지금 실제 ID 를 넣지 않는다. 이 항목이 없으면 앱이 켜지자마자 꺼진다.
+   이 항목이 없으면 앱이 켜지자마자 꺼진다.
+
+   > 2026-12-04 결정은 "시험용 ID 로 승인을 받고, 스토어에 올라간 뒤 실제 ID 로 바꾼다" 였다.
+   > **12/10 에 프로덕션(`7 (1.1.2)`)이 승인·게시됐고 AdMob 앱·단위도 만들었으므로, 그 "뒤"가 지금이다.**
+   > 지금 스토어에 있는 AAB 에는 아직 시험용 앱 ID 가 들어 있다. 이 빌드가 그걸 바꾸는 빌드다.
 3. **`app/www/` 를 최신 `docs/` 로 채운다** — `docs/` 를 `data/` 폴더까지 통째로 복사한다. 평소에는 `server.url` 에서 읽지만, 내장본이 낡아 있으면 첫 실행 때 네트워크가 없을 경우 옛 게임이 뜬다.
 4. **`versionCode` 를 올리고** `versionName` 을 정한다(`android/app/build.gradle`).
 5. 가로 고정(`android:screenOrientation="landscape"`), 상태바가 위쪽 버튼을 가리지 않는지 — BUILD.md 의 "권장 설정".
@@ -54,5 +58,25 @@
 - 보상형 광고 세 자리(전멸 부활 · 직업 다시 고르기 무료 · 상점 골드)와, 부가 끝날 때의 전면 광고
 - 영어·일본어
 
-## 승인 뒤에 할 일(지금은 하지 않는다)
-- 실제 AdMob ID 두 개로 바꾸기: 앱 ID 는 `strings.xml`(AAB 재빌드), 광고 단위 ID 는 게임 쪽(재빌드 없이 반영).
+## 승인 뒤에 할 일 — 2026-12-10 현재 상태
+
+12/10 에 프로덕션 `7 (1.1.2)` 가 **승인·게시**됐다. AdMob 쪽 준비도 끝났다.
+
+| | 값 | 넣는 곳 | 상태 |
+|---|---|---|---|
+| AdMob 앱 ID | `ca-app-pub-9017259597860535~8539209141` | `strings.xml` 의 `admob_app_id` | ⬜ **재빌드 필요** (위 "빌드에 들어가야 하는 것" 2번) |
+| 보상형 단위 | `ca-app-pub-9017259597860535/9735519558` | `docs/index.html` 의 `ADMOB_REWARD_REAL` | ✅ 반영 (OTA) |
+| 전면 단위 | `ca-app-pub-9017259597860535/4810495931` | `docs/index.html` 의 `ADMOB_INTER_REAL` | ✅ 반영 (OTA) · 5회/사용자/일 빈도 제한 |
+| 광고 스위치 | `ADS_ENABLED` | `docs/index.html` | ⬜ **아직 `false`** — 아래 순서를 지킬 것 |
+
+**순서를 지켜야 하는 까닭.** 지금 스토어에 있는 AAB 의 `admob_app_id` 는 아직 구글 시험용이다.
+그 상태에서 `ADS_ENABLED=true` 로 바꾸면 **시험용 앱 ID 로 실제 단위 ID 를 요청**하게 된다 —
+광고도 안 나오고, 계정에 불필요한 오류 요청만 쌓인다. 그래서:
+
+1. 실 앱 ID 로 `versionCode` 를 올려 AAB 를 다시 빌드한다 (프로덕션 `7` 다음이므로 **8**).
+   빌드 전에 Play Console 의 최신 번들 번호를 눈으로 확인할 것 — `build.gradle` 이 뒤처져 있는 일이 있었다.
+2. 프로덕션에 올려 승인·게시된다.
+3. 그 **뒤에** `docs/index.html` 의 `ADS_ENABLED=true` 로 바꾸고 `python tools/sync.py` (OTA, 재빌드 없음).
+
+AdMob 자체 앱 심사는 `Getting ready` 로 2~3일 걸린다. 그동안은 노출이 제한된다(정상).
+GDPR 동의 메시지(「모두의시리즈 공통 GDPR 동의 메시지」)에는 12/10 에 이 앱을 추가해 뒀다.

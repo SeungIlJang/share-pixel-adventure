@@ -32,7 +32,7 @@ share-pixel-adventure/
 ├─ docs/      게임 본체 (index.html 등) — Capacitor webDir = "../docs"
 └─ app/       이 폴더 (Capacitor 프로젝트)
     ├─ package.json
-    ├─ capacitor.config.json   (appId: com.seungiljang.pixeladventure)
+    ├─ capacitor.config.json   (appId: com.moduseries.pixeladventure)
     └─ BUILD.md
 ```
 
@@ -132,17 +132,24 @@ const ADS_ON = ADS_ENABLED && !AD_TRACK_TEST && !!ADMOB_REWARD_REAL;
 1. Play 프로덕션 승인 → 앱이 스토어에 공개로 뜬다
    (**공개되기 전에는 AdMob 에서 앱을 만들 수 없다** — Add app 의 Google Play 검색에 안 잡힌다)
 2. AdMob 콘솔 → 앱 추가(Android, 스토어에서 검색해 연결) → 보상형·전면 단위 생성
+   - **검색은 패키지명 말고 Play 주소 전체로 한다.** `com.moduseries.pixeladventure` 로는
+     "Can't find your app" 이 뜨지만 `https://play.google.com/store/apps/details?id=...` 로는
+     바로 잡힌다(2026-12-10 확인). 갓 공개된 앱일수록 그렇다.
+   - 끝나면 **Privacy & messaging → European regulations** 의 동의 메시지에 이 앱을 **직접 추가**한다.
+     자동으로 안 들어간다. 빠져 있으면 EEA·영국·스위스에서 광고가 안 나간다.
 3. AdMob 자체 심사 2~3일(`Getting ready`, 그동안 노출 제한)
 4. 아래 세 곳을 채운다
 
 | 용도 | 지금 값 | 넣는 곳 | 반영 |
 |---|---|---|---|
-| 앱 ID | `ca-app-pub-3940256099942544~3347511713` (시험용) | `strings.xml` 의 `admob_app_id` | **재빌드 필요** |
-| 리워드 단위 | 비어 있음 (시험용으로 폴백) | `index.html` 의 `ADMOB_REWARD_REAL` | OTA |
-| 전면 단위 | 비어 있음 (시험용으로 폴백) | `index.html` 의 `ADMOB_INTER_REAL` | OTA |
+| 앱 ID | `ca-app-pub-9017259597860535~8539209141` ← **아직 빌드에 안 들어감** | `strings.xml` 의 `admob_app_id` | **재빌드 필요** |
+| 리워드 단위 | `ca-app-pub-9017259597860535/9735519558` ✅ | `index.html` 의 `ADMOB_REWARD_REAL` | OTA |
+| 전면 단위 | `ca-app-pub-9017259597860535/4810495931` ✅ (5회/사용자/일) | `index.html` 의 `ADMOB_INTER_REAL` | OTA |
 | 배너 | 쓰지 않음 | — | — |
 
-5. `ADS_ENABLED=true` 로 바꾼다
+5. `ADS_ENABLED=true` 로 바꾼다 — **단, 실 앱 ID 가 들어간 AAB 가 프로덕션에 올라간 뒤에만.**
+   시험용 앱 ID 가 실린 지금 AAB 상태에서 켜면 실 단위 ID 를 시험용 앱 ID 로 요청하게 돼
+   광고도 안 나오고 오류 요청만 쌓인다. 자세한 순서는 [RELEASE-HANDOFF.md](RELEASE-HANDOFF.md).
 6. Play Console 의 "광고 포함" 선언과 데이터 보안 양식을 함께 고친다
 
 ### 전면광고는 조용할 때만 띄운다 (오클릭 방지)
