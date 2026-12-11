@@ -9,5 +9,10 @@
   "android": {
     "allowMixedContent": false,
     "backgroundColor": "#0a0c14"
+  },
+  "ios": {
+    "backgroundColor": "#0a0c14",
+    "scrollEnabled": false,
+    "contentInset": "never"
   }
 }
